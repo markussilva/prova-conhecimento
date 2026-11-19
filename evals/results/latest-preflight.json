@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-11-19T04:12:49.953Z",
+  "mode": "preflight",
+  "model": "openai/gpt-5.4-mini",
+  "promptVersion": "triage-v2",
+  "datasetVersion": "triage-v2",
+  "datasetCases": 11,
+  "status": "blocked",
+  "issues": [
+    "provider_key_missing"
+  ],
+  "pricing": {
+    "inputUsdPerMillion": 0.75,
+    "outputUsdPerMillion": 4.5,
+    "budgetUsd": 1,
+    "maxCases": 11
+  },
+  "requestsAttempted": 0,
+  "estimatedCostUsd": 0,
+  "results": []
+}

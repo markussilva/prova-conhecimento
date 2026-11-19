@@ -1,0 +1,25 @@
+{
+  "name": "@nexo/agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "development": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "eval": "tsx --tsconfig ../../tsconfig.base.json --conditions=development --env-file-if-exists=../../.env src/evaluate.ts"
+  },
+  "dependencies": {
+    "@mastra/core": "1.79.0",
+    "zod": "^4.1.0",
+    "@nexo/shared": "workspace:*"
+  }
+}

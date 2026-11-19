@@ -1,0 +1,6 @@
+---
+description: Regras determinísticas do service desk
+alwaysApply: true
+---
+
+Leia `docs/business-rules.md` antes de alterar regras. O modelo não decide autorização, confirmação, SLA ou efeitos de escrita. Preserve privacidade, pausa do agent e idempotência.

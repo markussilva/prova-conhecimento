@@ -1,0 +1,116 @@
+
+> nexo-assist@0.1.0 test /Users/markus/projetos/prova-conhecimento
+> node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --runTestsByPath apps/assist/src/modules/agent/application/usecases/processar-mensagem.usecase.spec.ts
+
+(node:75254) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL apps/assist/src/modules/agent/application/usecases/processar-mensagem.usecase.spec.ts
+  ● orquestração segura do agent › busca artigos com identidade persistida e registra as fontes reais
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "owner-1"
+    Received: undefined
+
+      78 |     ]);
+      79 |     await useCase.execute('m1');
+    > 80 |     expect(gateway.articles.mock.calls[0]?.[0].sub).toBe('owner-1');
+         |                                                     ^
+      81 |     expect(repo.complete.mock.calls[0]?.[3].sourceIds).toEqual(['vpn-809']);
+      82 |     expect(repo.complete.mock.calls[0]?.[2]).toContain('Windows 10 apenas');
+      83 |   });
+
+      at Object.<anonymous> (apps/assist/src/modules/agent/application/usecases/processar-mensagem.usecase.spec.ts:80:53)
+
+  ● orquestração segura do agent › consulta apenas chamados do dono e transfere se vencido
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "owner-1"
+    Received: undefined
+
+       99 |     ]);
+      100 |     await useCase.execute('m1');
+    > 101 |     expect(gateway.tickets.mock.calls[0]?.[0].sub).toBe('owner-1');
+          |                                                    ^
+      102 |     expect(repo.complete.mock.calls[0]?.[4]).toBe(true);
+      103 |   });
+      104 |   it('lista vazia é resposta normal', async () => {
+
+      at Object.<anonymous> (apps/assist/src/modules/agent/application/usecases/processar-mensagem.usecase.spec.ts:101:52)
+
+  ● orquestração segura do agent › lista vazia é resposta normal
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Você ainda não possui chamados."
+    Received: "Sua conversa foi encaminhada para um analista. O assistente ficará pausado durante o atendimento."
+
+      106 |     gateway.tickets.mockResolvedValue([]);
+      107 |     await useCase.execute('m1');
+    > 108 |     expect(repo.complete.mock.calls[0]?.[2]).toBe(
+          |                                              ^
+      109 |       'Você ainda não possui chamados.',
+      110 |     );
+      111 |     expect(repo.complete.mock.calls[0]?.[4]).toBe(false);
+
+      at Object.<anonymous> (apps/assist/src/modules/agent/application/usecases/processar-mensagem.usecase.spec.ts:108:46)
+
+  ● orquestração segura do agent › responde out_of_scope sem consulta nem escrita
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      116 |       interpreter.interpret.mockResolvedValue(decide(intent));
+      117 |       await useCase.execute('m1');
+    > 118 |       expect(repo.complete.mock.calls[0]?.[4]).toBe(false);
+          |                                                ^
+      119 |       expect(gateway.tickets).not.toHaveBeenCalled();
+      120 |     },
+      121 |   );
+
+      at apps/assist/src/modules/agent/application/usecases/processar-mensagem.usecase.spec.ts:118:48
+
+  ● orquestração segura do agent › responde clarify sem consulta nem escrita
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      116 |       interpreter.interpret.mockResolvedValue(decide(intent));
+      117 |       await useCase.execute('m1');
+    > 118 |       expect(repo.complete.mock.calls[0]?.[4]).toBe(false);
+          |                                                ^
+      119 |       expect(gateway.tickets).not.toHaveBeenCalled();
+      120 |     },
+      121 |   );
+
+      at apps/assist/src/modules/agent/application/usecases/processar-mensagem.usecase.spec.ts:118:48
+
+  ● orquestração segura do agent › falha transitória é propagada para retry, sem sucesso fictício
+
+    expect(received).rejects.toThrow()
+
+    Received promise resolved instead of rejected
+    Resolved to value: undefined
+
+      131 |     interpreter.interpret.mockResolvedValue(decide('list_tickets'));
+      132 |     gateway.tickets.mockRejectedValue(new Error('503'));
+    > 133 |     await expect(useCase.execute('m1')).rejects.toThrow('503');
+          |           ^
+      134 |     expect(repo.complete).not.toHaveBeenCalled();
+      135 |   });
+      136 | });
+
+      at expect (node_modules/.pnpm/expect@30.5.2/node_modules/expect/build/index.js:2116:15)
+      at Object.<anonymous> (apps/assist/src/modules/agent/application/usecases/processar-mensagem.usecase.spec.ts:133:11)
+
+Test Suites: 1 failed, 1 total
+Tests:       6 failed, 6 passed, 12 total
+Snapshots:   0 total
+Time:        0.448 s, estimated 1 s
+Ran all test suites within paths "apps/assist/src/modules/agent/application/usecases/processar-mensagem.usecase.spec.ts".
+ ELIFECYCLE  Test failed. See above for more details.

@@ -1,0 +1,23 @@
+
+> nexo-assist@0.1.0 test:coverage /Users/markus/projetos/prova-conhecimento
+> node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --coverage
+
+(node:79417) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+----------------------------------------------------|---------|----------|---------|---------|-------------------
+File                                                | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+----------------------------------------------------|---------|----------|---------|---------|-------------------
+All files                                           |     100 |    94.93 |     100 |     100 |                   
+ apps/assist/src/modules/agent/application/usecases |     100 |    88.88 |     100 |     100 |                   
+  processar-mensagem.usecase.ts                     |     100 |    88.88 |     100 |     100 | 14-16,108         
+ packages/shared/src/policies                       |     100 |      100 |     100 |     100 |                   
+  conversation.policy.ts                            |     100 |      100 |     100 |     100 |                   
+  priority.policy.ts                                |     100 |      100 |     100 |     100 |                   
+  sla.policy.ts                                     |     100 |      100 |     100 |     100 |                   
+----------------------------------------------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 5 passed, 5 total
+Tests:       41 passed, 41 total
+Snapshots:   0 total
+Time:        1.128 s
+Ran all test suites.

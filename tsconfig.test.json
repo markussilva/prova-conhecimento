@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "paths": {
+      "@nexo/shared": ["./packages/shared/src/index.ts"],
+      "@nexo/auth": ["./packages/auth/src/index.ts"],
+      "@nexo/agent": ["./packages/agent/src/index.ts"]
+    }
+  },
+  "include": [
+    "apps/**/*.spec.ts",
+    "apps/**/*.integration.ts",
+    "packages/**/*.spec.ts",
+    "apps/**/*.acceptance.ts"
+  ]
+}

@@ -1,0 +1,11 @@
+
+> nexo-assist@0.1.0 test /Users/markus/projetos/prova-conhecimento
+> node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --runTestsByPath apps/assist/src/modules/agent/application/usecases/processar-mensagem.usecase.spec.ts
+
+(node:82657) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Test Suites: 1 passed, 1 total
+Tests:       12 passed, 12 total
+Snapshots:   0 total
+Time:        0.509 s, estimated 1 s
+Ran all test suites within paths "apps/assist/src/modules/agent/application/usecases/processar-mensagem.usecase.spec.ts".

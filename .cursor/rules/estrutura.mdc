@@ -1,0 +1,6 @@
+---
+description: Estrutura NestJS e fronteiras do monorepo
+alwaysApply: true
+---
+
+A fonte canônica é `AGENTS.md` e `docs/architecture.md`. Siga o padrão MoveMT de módulos/use cases. Não importar aplicações em pacotes nem acessar o banco de outro serviço.

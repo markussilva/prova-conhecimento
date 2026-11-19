@@ -1,0 +1,16 @@
+# Nexo Assist
+
+> Fundação backend NestJS para atendimento de TI com Mastra e BullMQ/Redis.
+
+## Contexto canônico
+
+- [Instruções](AGENTS.md): estrutura, comandos, autorização e forma de trabalhar.
+- [Produto](PRODUCT.md): objetivo, origem, stack e limites.
+- [Arquitetura](docs/architecture.md): responsabilidades e decisões.
+- [Regras](docs/business-rules.md): regras determinísticas do Anexo A.
+- [Casos de uso](docs/use-cases.md): atores, operações e aceite.
+- [Plano](docs/roadmap.md): etapas e dependências.
+- [Contratos](docs/api.md): endpoints implementados.
+- [LLMs](docs/llms.md): configuração, orçamento e avaliações.
+- [Qualidade](docs/quality.md): evidências e verificações pendentes.
+- [Agentes de desenvolvimento](docs/agents.md): perfis portáveis e uso.

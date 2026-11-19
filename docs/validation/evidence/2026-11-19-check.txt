@@ -1,0 +1,61 @@
+
+> nexo-assist@0.1.0 check /Users/markus/projetos/prova-conhecimento
+> pnpm lint && pnpm typecheck && pnpm test && pnpm build
+
+
+> nexo-assist@0.1.0 lint /Users/markus/projetos/prova-conhecimento
+> eslint . --max-warnings 0
+
+
+> nexo-assist@0.1.0 typecheck /Users/markus/projetos/prova-conhecimento
+> pnpm build:packages && pnpm -r typecheck && tsc -p tsconfig.test.json
+
+
+> nexo-assist@0.1.0 build:packages /Users/markus/projetos/prova-conhecimento
+> pnpm -r --filter './packages/**' build
+
+Scope: 3 of 6 workspace projects
+packages/shared build$ tsc -p tsconfig.json
+packages/shared build: Done
+packages/auth build$ tsc -p tsconfig.json
+packages/agent build$ tsc -p tsconfig.json
+packages/auth build: Done
+packages/agent build: Done
+Scope: 5 of 6 workspace projects
+packages/shared typecheck$ tsc -p tsconfig.json --noEmit
+packages/shared typecheck: Done
+packages/auth typecheck$ tsc -p tsconfig.json --noEmit
+packages/agent typecheck$ tsc -p tsconfig.json --noEmit
+packages/auth typecheck: Done
+packages/agent typecheck: Done
+apps/assist typecheck$ tsc -p tsconfig.json --noEmit
+apps/chamados typecheck$ tsc -p tsconfig.json --noEmit
+apps/chamados typecheck: Done
+apps/assist typecheck: Done
+
+> nexo-assist@0.1.0 test /Users/markus/projetos/prova-conhecimento
+> node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand
+
+(node:17697) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Test Suites: 11 passed, 11 total
+Tests:       86 passed, 86 total
+Snapshots:   0 total
+Time:        0.705 s, estimated 3 s
+Ran all test suites.
+
+> nexo-assist@0.1.0 build /Users/markus/projetos/prova-conhecimento
+> pnpm -r build
+
+Scope: 5 of 6 workspace projects
+packages/shared build$ tsc -p tsconfig.json
+packages/shared build: Done
+packages/agent build$ tsc -p tsconfig.json
+packages/auth build$ tsc -p tsconfig.json
+packages/auth build: Done
+packages/agent build: Done
+apps/assist build$ tsc -p tsconfig.json
+apps/chamados build$ tsc -p tsconfig.json
+apps/chamados build: Done
+apps/assist build: Done

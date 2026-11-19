@@ -1,0 +1,39 @@
+{
+  "name": "@nexo/assist",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsx watch --conditions=development --tsconfig ../../tsconfig.base.json --env-file=../../.env src/main.ts",
+    "dev:all": "tsx watch --conditions=development --tsconfig ../../tsconfig.base.json --env-file=../../.env src/dev.ts",
+    "start": "node dist/main.js",
+    "migration:run": "tsx --conditions=development --tsconfig ../../tsconfig.base.json --env-file=../../.env src/infrastructure/database/migrate.ts",
+    "dev:worker": "tsx watch --conditions=development --tsconfig ../../tsconfig.base.json --env-file=../../.env src/worker.ts",
+    "start:worker": "node dist/worker.js",
+    "demo:analyst-token": "tsx --conditions=development --tsconfig ../../tsconfig.base.json --env-file=../../.env src/infrastructure/analyst-token.ts"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/config": "^4.0.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "@nestjs/swagger": "^11.2.0",
+    "@nestjs/typeorm": "^11.0.0",
+    "typeorm": "^0.3.28",
+    "pg": "^8.16.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "zod": "^4.1.0",
+    "dotenv": "^16.6.0",
+    "class-validator": "^0.14.2",
+    "class-transformer": "^0.5.1",
+    "@nexo/shared": "workspace:*",
+    "@nexo/auth": "workspace:*",
+    "@nexo/agent": "workspace:*",
+    "@nestjs/bullmq": "^11.0.4",
+    "bullmq": "^5.61.0",
+    "@nestjs/jwt": "^11.0.0"
+  }
+}

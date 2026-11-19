@@ -1,0 +1,51 @@
+{
+  "name": "nexo-assist",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.34.0",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm build:packages && pnpm -r typecheck && tsc -p tsconfig.test.json",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand",
+    "test:coverage": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --coverage",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "start:dev:assist": "pnpm --filter @nexo/assist dev",
+    "start:dev:worker": "pnpm --filter @nexo/assist dev:worker",
+    "start:dev:chamados": "pnpm --filter @nexo/chamados dev",
+    "start:dev:all": "pnpm --parallel --filter @nexo/assist --filter @nexo/chamados dev:all",
+    "infra:up": "docker compose up -d --wait",
+    "infra:down": "docker compose down",
+    "migration:run": "pnpm --filter @nexo/assist migration:run && pnpm --filter @nexo/chamados migration:run",
+    "seed": "pnpm --filter @nexo/chamados seed",
+    "test:integration": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config jest.integration.config.mjs --runInBand",
+    "infra:test:up": "docker compose -f compose.integration.yaml up -d --wait",
+    "infra:test:down": "docker compose -f compose.integration.yaml down --volumes",
+    "build:packages": "pnpm -r --filter './packages/**' build",
+    "test:watch": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --watch",
+    "lint:check": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix --max-warnings 0",
+    "test:acceptance": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config jest.acceptance.config.mjs --runInBand",
+    "eval:llm": "pnpm --filter @nexo/agent eval",
+    "eval:llm:live": "pnpm --filter @nexo/agent eval --live"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "typescript-eslint": "^8.46.0",
+    "typescript": "5.9.3",
+    "tsx": "^4.20.0",
+    "@types/node": "^24.0.0",
+    "@types/express": "^5.0.0",
+    "prettier": "^3.6.0",
+    "jest": "^30.0.0",
+    "@jest/globals": "^30.0.0",
+    "ts-jest": "^29.4.0"
+  },
+  "type": "module"
+}

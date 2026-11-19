@@ -1,0 +1,9 @@
+
+> nexo-assist@0.1.0 format:check /Users/markus/projetos/prova-conhecimento
+> prettier --check .
+
+Checking formatting...
+[warn] docs/validation/evidence/2026-11-19-llm-preflight.json
+[warn] evals/results/latest-preflight.json
+[warn] Code style issues found in 2 files. Run Prettier with --write to fix.
+ ELIFECYCLE  Command failed with exit code 1.

@@ -1,0 +1,30 @@
+
+> nexo-assist@0.1.0 test:coverage /Users/markus/projetos/prova-conhecimento
+> node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --coverage
+
+(node:17301) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+--------------------------------------------------------|---------|----------|---------|---------|-------------------
+File                                                    | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+--------------------------------------------------------|---------|----------|---------|---------|-------------------
+All files                                               |     100 |     93.4 |     100 |     100 |                   
+ apps/assist/src/modules/agent/application/usecases     |     100 |    93.69 |     100 |     100 |                   
+  conduzir-chamado.usecase.ts                           |     100 |    97.91 |     100 |     100 | 33                
+  processar-mensagem.usecase.ts                         |     100 |    90.47 |     100 |     100 | 18-22,202,243     
+ apps/assist/src/modules/operacoes/application/usecases |     100 |    81.25 |     100 |     100 |                   
+  consultar-filas.usecase.ts                            |     100 |    81.81 |     100 |     100 | 11-12             
+  solicitar-reprocessamento.usecase.ts                  |     100 |       80 |     100 |     100 | 8                 
+ apps/chamados/src/modules/chamado/application/usecases |     100 |     87.5 |     100 |     100 |                   
+  operar-chamado.usecase.ts                             |     100 |     87.5 |     100 |     100 | 7                 
+ packages/shared/src/policies                           |     100 |    96.77 |     100 |     100 |                   
+  conversation.policy.ts                                |     100 |      100 |     100 |     100 |                   
+  priority.policy.ts                                    |     100 |      100 |     100 |     100 |                   
+  sla.policy.ts                                         |     100 |      100 |     100 |     100 |                   
+  ticket-workflow.policy.ts                             |     100 |    89.47 |     100 |     100 | 69,73             
+--------------------------------------------------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 11 passed, 11 total
+Tests:       86 passed, 86 total
+Snapshots:   0 total
+Time:        2.484 s
+Ran all test suites.

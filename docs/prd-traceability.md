@@ -1,0 +1,24 @@
+# Rastreabilidade do PRD v5
+
+| Origem             | Requisito                                    | Estado nesta entrega                                        | Próximo aceite                                                                         |
+| ------------------ | -------------------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| p1 / funcionário 1 | Resolver dúvida no chat                      | Busca de artigos via API e integração de leitura no worker  | Avaliar relevância e condições com modelo real                                         |
+| p1 / funcionário 2 | Consultar chamados sem número e atraso       | Lista própria + cálculo/prazo + transferência de vencido    | Renderizar cards e avaliar linguagem com LLM real                                      |
+| p1 / funcionário 3 | Complementar ticket                          | Chat com seleção, complemento preservado e draft confirmado | Avaliar extração com modelo real                                                       |
+| p1 / funcionário 4 | Abrir conversando e conferir                 | Coleta e prepare/confirm vinculados à conversa              | Avaliar jornada com provedor real                                                      |
+| p1 / funcionário 5 | Pedir analista / caso grave                  | Handoff manual e por intenção/confiança                     | Impacto crítico incompleto validado; avaliar detecção pelo modelo                      |
+| p1 / funcionário 6 | Retomar outro dia                            | Conversa/mensagens em PostgreSQL                            | Reinício da API aprovado; validar restart total da infraestrutura                      |
+| p1 / analista 1    | Receber chamado correto                      | Tipo/categoria validados; prioridade determinística         | Avaliação de classificação factual pelo modelo                                         |
+| p1 / analista 2–3  | Console, assumir, devolver, encerrar         | APIs e atribuição com lock                                  | API de filtros, mensagens e painel aprovada; UI pendente                               |
+| p2 / item 1        | Login fixture com qualquer senha             | API demo, somente employee                                  | Tela de login                                                                          |
+| p2 / item 2        | Chat em tempo real, cards e limite           | SSE de snapshots + limite persistido                        | Blocos de cards/opções implementados; renderização pendente                            |
+| p2 / item 3        | Mastra ou LangGraph.js                       | Adaptador Mastra compilado                                  | Rodada real de avaliação com chave autorizada                                          |
+| p2 / item 4        | Serviço legado separado                      | API Chamados + banco próprio                                | Transferência, atualização e simulação implementadas; avaliar jornada com modelo real  |
+| p2 / item 5        | Agent pausa durante handoff                  | Estado/versionamento/cancelamento                           | Concorrência e descarte tardio aprovados                                               |
+| p2 / item 7        | Transparência, prioridade máxima             | Trace estruturado junto à resposta                          | Renderização das ações e painel de detalhes                                            |
+| p2 / técnico       | Tipagem e persistência                       | TS strict, PostgreSQL, Redis AOF                            | Reinício gracioso real e reconciliação aprovados; falhas abruptas adicionais pendentes |
+| Anexo A            | Não duplicar / reabrir até 7 dias            | Chave explícita + lock + versão                             | Integração aprovada; matching semântico pendente                                       |
+| Anexo A            | Privacidade                                  | Repositórios filtram dono, JWT delegado                     | Isolamento HTTP e expiração SSE aprovados                                              |
+| Anexo B            | Funcionários, 5–10 artigos, tickets variados | 3 funcionários, 7 artigos, 4 tickets no seed                | Seed validado em integração com tipo/categoria corrigidos                              |
+| Anexo C            | Fidelidade visual                            | Planejada; nenhuma tela nesta etapa                         | Abrir e conferir protótipo Pencil                                                      |
+| p3                 | Repositório, README, deploy opcional         | README local e plano                                        | Publicação somente após solicitação                                                    |

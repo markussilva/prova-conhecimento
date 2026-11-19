@@ -1,0 +1,50 @@
+
+> nexo-assist@0.1.0 test:acceptance /Users/markus/projetos/prova-conhecimento
+> node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config jest.acceptance.config.mjs --runInBand
+
+(node:79358) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL apps/assist/test/backend.acceptance.ts (7.92 s)
+  ● aceite de regressões identificadas na revisão (sem LLM) › handoff automático deve levar resumo do problema ao analista
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "VPN"
+    Received string:    "Sua conversa foi encaminhada para um analista."
+
+      69 |     const snapshot = await repo.read(conversation.id, employee);
+      70 |     expect(snapshot.conversation.state).toBe('waiting');
+    > 71 |     expect(snapshot.conversation.summary).toContain('VPN');
+         |                                           ^
+      72 |     expect(snapshot.conversation.summary).toContain('Windows 11');
+      73 |   });
+      74 |   it('SSE deve encerrar acesso ao expirar o JWT', async () => {
+
+      at Object.<anonymous> (apps/assist/test/backend.acceptance.ts:71:43)
+
+  ● aceite de regressões identificadas na revisão (sem LLM) › SSE deve encerrar acesso ao expirar o JWT
+
+    expect(received).toBeNull()
+
+    Received: {"conversation": {"analyst_id": null, "created_at": "2026-10-27T02:25:51.172Z", "id": "cdaaef95-a5ea-4773-8a6a-9fe0c9f98119", "message_count": 0, "owner_id": "00000000-0000-4000-8000-000000000001", "state": "waiting", "summary": "Atualização após expiração", "version": 2}, "messages": []}
+
+      129 |       );
+      130 |       expect(changed.status).toBe(201);
+    > 131 |       expect(await nextSnapshot()).toBeNull();
+          |                                    ^
+      132 |     } finally {
+      133 |       controller.abort();
+      134 |       clearTimeout(timeout);
+
+      at Object.<anonymous> (apps/assist/test/backend.acceptance.ts:131:36)
+
+  ● aceite de regressões identificadas na revisão (sem LLM) › handoff manual deve continuar disponível durante indisponibilidade real do Redis
+
+    TimeoutError: The operation was aborted due to timeout
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 3 total
+Snapshots:   0 total
+Time:        8.02 s
+Ran all test suites.
+ ELIFECYCLE  Command failed with exit code 1.

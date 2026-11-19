@@ -1,0 +1,6 @@
+---
+description: Validação e continuidade
+alwaysApply: true
+---
+
+Leia `docs/quality.md` e `docs/roadmap.md`. Execute verificações relevantes e relate limites reais. Perfis em `.agents/roles` são referências portáveis, não ferramentas instaladas.
