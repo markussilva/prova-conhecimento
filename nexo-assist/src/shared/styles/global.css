@@ -1,0 +1,7 @@
+/* Base técnica; tokens visuais serão definidos ao implementar o protótipo. */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}

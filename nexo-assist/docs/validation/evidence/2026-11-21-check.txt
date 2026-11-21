@@ -1,0 +1,31 @@
+
+> @nexo/web@0.1.0 check /Users/markus/projetos/prova-conhecimento/nexo-assist
+> pnpm lint && pnpm typecheck && pnpm test && pnpm build
+
+
+> @nexo/web@0.1.0 lint /Users/markus/projetos/prova-conhecimento/nexo-assist
+> eslint . --max-warnings 0
+
+
+> @nexo/web@0.1.0 typecheck /Users/markus/projetos/prova-conhecimento/nexo-assist
+> tsc --noEmit
+
+
+> @nexo/web@0.1.0 test /Users/markus/projetos/prova-conhecimento/nexo-assist
+> node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --passWithNoTests
+
+No tests found, exiting with code 0
+
+> @nexo/web@0.1.0 build /Users/markus/projetos/prova-conhecimento/nexo-assist
+> tsc --noEmit && vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 16 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.39 kB │ gzip:  0.27 kB
+dist/assets/index-CGSxfF90.css    0.03 kB │ gzip:  0.05 kB
+dist/assets/index-CepYvVKj.js   219.57 kB │ gzip: 68.61 kB
+
+✓ built in 178ms

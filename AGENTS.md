@@ -1,29 +1,12 @@
-# Nexo Assist — instruções do projeto
+# Nexo Assist — organização do repositório
 
-Leia `PRODUCT.md`, `docs/architecture.md` e as regras relevantes de `docs/business-rules.md` antes de alterar comportamento. Consulte `docs/roadmap.md` para separar a fundação atual do produto planejado.
+O repositório Git é único na raiz. Há dois projetos independentes, cada um com instalação e lockfile próprios:
 
-## Comandos
+- `nexo-assist-api/`: backend NestJS e worker. Leia `nexo-assist-api/AGENTS.md` e os documentos relevantes antes de alterar esse projeto.
+- `nexo-assist/`: frontend React/TypeScript/Vite. Leia `nexo-assist/AGENTS.md` e `nexo-assist/docs/architecture.md` antes de alterar esse projeto.
 
-- Instalar: `pnpm install --frozen-lockfile`.
-- Verificar: `pnpm check`; cobertura do núcleo: `pnpm test:coverage`; formatação: `pnpm format:check`.
-- Ambiente local: `docs/setup.md`; contratos: `docs/api.md`.
+Produto, regras e contratos canônicos: `nexo-assist-api/PRODUCT.md`, `nexo-assist-api/docs/business-rules.md` e `nexo-assist-api/docs/api.md`. Pendências do backend: `nexo-assist-api/docs/roadmap.md`; implementação das telas: `nexo-assist/docs/roadmap.md`.
 
-## Estrutura
+Execute comandos na pasta do projeto ou com `pnpm --dir <pasta> <comando>`. Não há workspace pnpm na raiz. Preserve identidade Docker, volumes e .env local; não apague dados para corrigir caminhos. Frontend consome HTTP/SSE e não importa aplicações/pacotes internos do backend.
 
-Use o padrão cleanArqui + DDD: `apps/<serviço>/src/modules/<domínio>/{domain,application,infrastructure}`. Uma operação por classe em `application/usecases`. Controllers autenticam, validam e delegam. SQL pertence aos repositórios de infraestrutura; portas pertencem a `domain`. Pacotes não importam aplicações. Não criar um Domain Service paralelo para cada use case.
-
-Identidade vem do JWT/contexto persistido, nunca do body ou do texto do LLM. Toda consulta e mutação de ticket inclui o proprietário. Não consultar bancos de outros serviços; usar API autenticada. Banco/Redis guardam conteúdo sensível: não registrar prompts, corpos completos, tokens ou chaves nos logs.
-
-Migrations têm `up`/`down`; não usar `synchronize` nem executar migrations em build ou request. Preservar atomicidade, ID estável de job, retentativas e confirmação. Mudança de prompt também exige revisão dos cenários de avaliação.
-
-## Trabalho e documentação
-
-Mantenha o menor escopo que resolve a tarefa, preserve alterações existentes e execute verificações relevantes. Diferencie código escrito, teste local e integração comprovada. Não declare serviço, plugin, avaliação de LLM ou revisão independente como executado só porque existe um arquivo de configuração.
-
-Os perfis em `.agents/roles/` orientam tarefas especializadas. Eles não instalam ferramentas nem iniciam agentes automaticamente. Delegação depende de autorização da sessão e de suporte da ferramenta; não alterar silenciosamente o modelo ou provedor do cliente. Um escritor por arquivo ao delegar; coordenação cuida de contratos, dependências e lockfile.
-
-Sem hooks Git, bloqueios de branch, obrigatoriedade de worktree ou publicação automática. A base não possui repositório Git inicializado. Não criar commits, enviar mensagens externas ou publicar sem solicitação. Aprovações de escrita em sistemas externos não são concedidas pelo PRD.
-
-## Entrega
-
-Reporte comportamento, contratos/migrations, verificações executadas e limites reais. Atualize o documento responsável: produto em `PRODUCT.md`; decisões em `docs/architecture.md`; regras em `docs/business-rules.md`; plano em `docs/roadmap.md`; evidências em `docs/quality.md`. Não duplicar status em vários arquivos.
+Mantenha o menor escopo, preserve alterações existentes e valide mudanças relevantes. Diferencie estrutura criada, testes locais e integração comprovada. Não crie commits, push, deploy ou mensagens externas sem solicitação para essa entrega. Perfis de desenvolvimento do backend ficam em `nexo-assist-api/.agents/roles`; eles não iniciam agentes automaticamente. Delegação depende de autorização da sessão e das ferramentas disponíveis.
