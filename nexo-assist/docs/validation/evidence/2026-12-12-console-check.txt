@@ -1,0 +1,46 @@
+yarn run v1.22.22
+warning Skipping preferred cache folder "/Users/markus/Library/Caches/Yarn" because it is not writable.
+warning Selected the next writable cache folder in the list, will be "/var/folders/tc/_n03m3d16612n6ht3sxhdln40000gn/T/.yarn-cache-501".
+$ yarn lint && yarn typecheck && yarn test && yarn build
+warning Cannot find a suitable global folder. Tried these: "/usr/local, /Users/markus/.yarn"
+warning Skipping preferred cache folder "/Users/markus/Library/Caches/Yarn" because it is not writable.
+warning Selected the next writable cache folder in the list, will be "/var/folders/tc/_n03m3d16612n6ht3sxhdln40000gn/T/.yarn-cache-501".
+$ eslint . --max-warnings 0
+warning Cannot find a suitable global folder. Tried these: "/usr/local, /Users/markus/.yarn"
+warning Skipping preferred cache folder "/Users/markus/Library/Caches/Yarn" because it is not writable.
+warning Selected the next writable cache folder in the list, will be "/var/folders/tc/_n03m3d16612n6ht3sxhdln40000gn/T/.yarn-cache-501".
+$ tsc --noEmit
+warning Cannot find a suitable global folder. Tried these: "/usr/local, /Users/markus/.yarn"
+warning Skipping preferred cache folder "/Users/markus/Library/Caches/Yarn" because it is not writable.
+warning Selected the next writable cache folder in the list, will be "/var/folders/tc/_n03m3d16612n6ht3sxhdln40000gn/T/.yarn-cache-501".
+$ node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --passWithNoTests
+warning Cannot find a suitable global folder. Tried these: "/usr/local, /Users/markus/.yarn"
+(node:37144) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS src/features/authentication/ui/AnalystAccess.spec.tsx
+PASS src/features/analyst-console/model/use-analyst-console.spec.tsx
+PASS src/features/conversation/model/use-conversation.spec.tsx
+PASS src/entities/conversation/api/conversations.spec.ts
+PASS src/entities/session/api/get-profile.spec.ts
+PASS src/features/authentication/api/login.spec.ts
+
+Test Suites: 6 passed, 6 total
+Tests:       31 passed, 31 total
+Snapshots:   0 total
+Time:        0.554 s, estimated 1 s
+Ran all test suites.
+warning Skipping preferred cache folder "/Users/markus/Library/Caches/Yarn" because it is not writable.
+warning Selected the next writable cache folder in the list, will be "/var/folders/tc/_n03m3d16612n6ht3sxhdln40000gn/T/.yarn-cache-501".
+$ tsc --noEmit && vite build
+warning Cannot find a suitable global folder. Tried these: "/usr/local, /Users/markus/.yarn"
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 44 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.39 kB │ gzip:  0.26 kB
+dist/assets/index-DvtDzQEC.css   33.55 kB │ gzip:  7.85 kB
+dist/assets/index-B8mP22Ve.js   272.20 kB │ gzip: 82.67 kB
+
+✓ built in 68ms
+Done in 3.97s.

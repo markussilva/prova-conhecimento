@@ -1,0 +1,46 @@
+
+> @nexo/web@0.1.0 check /Users/markus/projetos/prova-conhecimento/nexo-assist
+> pnpm lint && pnpm typecheck && pnpm test && pnpm build
+
+
+> @nexo/web@0.1.0 lint /Users/markus/projetos/prova-conhecimento/nexo-assist
+> eslint . --max-warnings 0
+
+
+> @nexo/web@0.1.0 typecheck /Users/markus/projetos/prova-conhecimento/nexo-assist
+> tsc --noEmit
+
+
+> @nexo/web@0.1.0 test /Users/markus/projetos/prova-conhecimento/nexo-assist
+> node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --passWithNoTests
+
+(node:12413) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS src/features/authentication/api/login.spec.ts
+  acesso por contrato HTTP
+    ✓ normaliza e-mail e recebe somente o token confirmado pelo servidor (1 ms)
+    ✓ informa conta desconhecida sem tratar 401 como sessão iniciada (2 ms)
+    ✓ distingue ambiente com login demo desativado
+    ✓ não aceita resposta de sucesso sem token
+    ✓ não expõe erros internos do servidor ao usuário
+    ✓ traduz indisponibilidade de rede em mensagem recuperável
+
+Test Suites: 1 passed, 1 total
+Tests:       6 passed, 6 total
+Snapshots:   0 total
+Time:        0.35 s, estimated 1 s
+Ran all test suites.
+
+> @nexo/web@0.1.0 build /Users/markus/projetos/prova-conhecimento/nexo-assist
+> tsc --noEmit && vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 28 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.39 kB │ gzip:  0.26 kB
+dist/assets/index-syRUr3aO.css    8.10 kB │ gzip:  2.65 kB
+dist/assets/index-h1Zwkhfc.js   229.39 kB │ gzip: 72.03 kB
+
+✓ built in 62ms

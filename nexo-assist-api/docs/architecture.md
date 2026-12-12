@@ -100,3 +100,7 @@ Testes usam volumes nomeados isolados e Redis AOF. Reinício gracioso preserva d
 ## Separação do repositório (21/11/2026)
 
 O backend completo passou para nexo-assist-api/, incluindo apps, packages, configuração, documentação e .env local. Os caminhos deste documento são relativos a essa pasta. O frontend React fica na pasta irmã nexo-assist/, com instalação e lockfile independentes, sem importar os pacotes internos do servidor. O Git permanece no diretório pai. Compose de desenvolvimento fixa name: prova-conhecimento para manter a identidade dos containers e volumes anteriores; testes continuam na stack nexo-assist-tests. Nenhuma migration ou contrato HTTP foi alterado pela reorganização.
+
+## Perfil próprio
+
+GET /auth/me usa JwtAuthGuard e ConsultarPerfilUseCase, validando a identidade contra as fixtures demo. Retorna projeção de id/nome/e-mail/papel, sem token/senha e sem consulta a bancos de outros serviços. Nomes foram adicionados às fixtures; a emissão do login seleciona explicitamente sub, email e role, mantendo claims mínimos. Sem migration ou cadastro persistido de senha.

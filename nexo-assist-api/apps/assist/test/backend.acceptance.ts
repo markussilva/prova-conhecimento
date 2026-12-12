@@ -15,6 +15,8 @@ import { AppModule } from '../src/app.module.js';
 import { createDataSource } from '../src/infrastructure/database/data-source.js';
 import { PostgresConversaRepository } from '../src/modules/conversa/infrastructure/repositories/postgres-conversa.repository.js';
 process.env.NODE_ENV = 'test';
+process.env.REDIS_HOST = '127.0.0.1';
+process.env.REDIS_PORT = '56379';
 process.env.ASSIST_DATABASE_URL =
   'postgresql://nexo_test:nexo_test@127.0.0.1:55432/assist_test';
 process.env.CHAMADOS_DATABASE_URL =

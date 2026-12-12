@@ -1,3 +1,3 @@
 # Páginas
 
-Futuras composições: login, atendimento e console. Páginas compõem features e entidades; não contêm cliente HTTP ou regras de SLA. Perfil e recuperação de senha ficam fora do MVP inicial.
+login/LoginPage compõe entrada; profile/ProfilePage apresenta os dados próprios; attendance/AttendancePage compõe boas-vindas, histórico e conversa. App mantém os controladores e a navegação local. O console do analista permanece pendente.

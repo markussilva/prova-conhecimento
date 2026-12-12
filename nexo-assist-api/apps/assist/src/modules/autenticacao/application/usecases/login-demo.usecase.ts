@@ -15,6 +15,12 @@ export class LoginDemoUseCase {
       throw new ForbiddenException('Demo login disabled in production');
     const employee = demoEmployees.find((e) => e.email === email.toLowerCase());
     if (!employee) throw new UnauthorizedException();
-    return { accessToken: await this.jwt.signAsync(employee) };
+    return {
+      accessToken: await this.jwt.signAsync({
+        sub: employee.sub,
+        email: employee.email,
+        role: employee.role,
+      }),
+    };
   }
 }

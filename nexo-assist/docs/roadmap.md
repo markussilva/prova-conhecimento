@@ -3,11 +3,17 @@
 - [x] Separar frontend e backend em diretórios irmãos.
 - [x] Preparar bootstrap React/TypeScript/Vite, aliases, lint e Jest.
 - [x] Definir camadas e responsabilidades reutilizáveis.
-- [ ] Definir rotas, providers de sessão e transporte autenticado.
-- [ ] Implementar login demo respeitando os contratos disponíveis.
-- [ ] Implementar chat, cards, perguntas e draft com confirmação/cancelamento.
-- [ ] Implementar console: listar, assumir, responder, devolver e encerrar.
-- [ ] Integrar HTTP/SSE, idempotência, reconexão e erros.
+- [ ] Definir rotas e transporte autenticado para jornadas; provider de sessão em memória já implementado para login.
+- [x] Implementar login demo responsivo, mostrar senha, erros/loading, sessão em memória e saída, integrado ao backend local.
+- [x] Implementar perfil somente leitura, layout autenticado e consulta protegida da identidade.
+- [x] Implementar primeira tela de atendimento: boas-vindas, envio, histórico, retomada, navegação e estados humanos.
+- [x] Escrever renderizadores de cards, artigos, opções e drafts com comandos de confirmação/cancelamento.
+- [ ] Validar jornadas completas dos cards/drafts no navegador com interpretação controlada e, separadamente, modelo real.
+- [x] Task 1 — console do analista: fila, filtros por estado/atribuição, resumo, histórico e paginação, com acesso por token demo validado no servidor.
+- [ ] Task 2 — atendimento do analista: assumir, responder, devolver e encerrar.
+- [ ] Task 3 — revisar o perfil existente para os dois papéis e validar a jornada de acesso/expiração.
+- [x] Integrar HTTP autenticado, atualização por polling e retry com requestId preservado.
+- [ ] Task 4 — integrar SSE autenticado, expiração e reconexão do stream; concluir validação visual, acessibilidade e jornadas.
 - [ ] Validar permissões, acessibilidade, responsividade e jornadas reais.
 
-Não implementar perfil, reset de senha, presença ou métricas fictícias como parte implícita do MVP. Regras funcionais permanecem nos documentos canônicos do backend.
+Perfil somente leitura foi incluído por solicitação explícita. Edição de dados, reset de senha, presença e métricas não fazem parte dessa entrega. Regras funcionais permanecem nos documentos canônicos do backend.

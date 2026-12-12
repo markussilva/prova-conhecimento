@@ -87,19 +87,28 @@ export const demoEmployees = [
   {
     sub: '00000000-0000-4000-8000-000000000001',
     email: 'ana@nexo.example',
+    name: 'Ana Souza',
     role: 'employee',
   },
   {
     sub: '00000000-0000-4000-8000-000000000002',
     email: 'bruno@nexo.example',
+    name: 'Bruno Tavares',
     role: 'employee',
   },
   {
     sub: '00000000-0000-4000-8000-000000000003',
     email: 'carla@nexo.example',
+    name: 'Carla Mendes',
     role: 'employee',
   },
-] satisfies Principal[];
+  {
+    sub: '00000000-0000-4000-8000-000000000004',
+    email: 'markus@nexo.example',
+    name: 'Markus Silva',
+    role: 'employee',
+  },
+] satisfies (Principal & { name: string })[];
 // Analista não é emitido pelo login público: usar comando local explícito.
 export const demoAnalyst: Principal = {
   sub: '00000000-0000-4000-8000-000000000010',

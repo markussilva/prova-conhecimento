@@ -7,6 +7,6 @@ O repositório Git é único na raiz. Há dois projetos independentes, cada um c
 
 Produto, regras e contratos canônicos: `nexo-assist-api/PRODUCT.md`, `nexo-assist-api/docs/business-rules.md` e `nexo-assist-api/docs/api.md`. Pendências do backend: `nexo-assist-api/docs/roadmap.md`; implementação das telas: `nexo-assist/docs/roadmap.md`.
 
-Execute comandos na pasta do projeto ou com `pnpm --dir <pasta> <comando>`. Não há workspace pnpm na raiz. Preserve identidade Docker, volumes e .env local; não apague dados para corrigir caminhos. Frontend consome HTTP/SSE e não importa aplicações/pacotes internos do backend.
+Backend usa pnpm; frontend usa Yarn 1.22.22. Execute na pasta de cada projeto ou use `pnpm --dir nexo-assist-api <comando>` / `yarn --cwd nexo-assist <comando>`. Não há workspace pnpm na raiz. Preserve identidade Docker, volumes e .env local; não apague dados para corrigir caminhos. Frontend consome HTTP/SSE e não importa aplicações/pacotes internos do backend.
 
 Mantenha o menor escopo, preserve alterações existentes e valide mudanças relevantes. Diferencie estrutura criada, testes locais e integração comprovada. Não crie commits, push, deploy ou mensagens externas sem solicitação para essa entrega. Perfis de desenvolvimento do backend ficam em `nexo-assist-api/.agents/roles`; eles não iniciam agentes automaticamente. Delegação depende de autorização da sessão e das ferramentas disponíveis.

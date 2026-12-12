@@ -133,6 +133,29 @@ afterAll(async () => {
   if (dbC?.isInitialized) await dbC.destroy();
 });
 describe('PostgreSQL, APIs autenticadas e BullMQ reais', () => {
+  it('consulta somente o perfil autenticado, sem aceitar troca por query', async () => {
+    expect((await request(baseA, 'auth/me')).status).toBe(401);
+    const result = await request(baseA, 'auth/login', undefined, {
+      email: 'markus@nexo.example',
+      password: 'demo',
+    });
+    expect(result.status).toBe(201);
+    const own = await request(
+      baseA,
+      'auth/me?id=00000000-0000-4000-8000-000000000001',
+      result.data.accessToken,
+    );
+    expect(own.status).toBe(200);
+    expect(own.data).toEqual({
+      id: '00000000-0000-4000-8000-000000000004',
+      name: 'Markus Silva',
+      email: 'markus@nexo.example',
+      role: 'employee',
+    });
+    expect((await request(baseA, 'auth/me', ana)).data.email).toBe(
+      'ana@nexo.example',
+    );
+  });
   it('nega não autenticado e campos incompletos', async () => {
     expect((await request(baseC, 'tickets')).status).toBe(401);
     expect((await request(baseC, 'tickets/drafts', ana, {})).status).toBe(400);

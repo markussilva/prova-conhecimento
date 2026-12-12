@@ -1,3 +1,3 @@
-# Transporte HTTP e SSE
+# Transporte HTTP
 
-Destino do cliente HTTP comum e transporte SSE autenticado. Usar configuração pública de shared/config, tratar erros e AbortSignal. Reutilizar requestId ao repetir a mesma escrita. SSE requer Authorization: Bearer; EventSource nativo não permite esse header, então a integração deverá usar transporte compatível ou revisar explicitamente o contrato. Não enviar tokens pela URL. Não há requests implementados ainda.
+request.ts oferece JSON autenticado, timeout, cancelamento e erros sem exposição de corpos internos. É usado pelas operações de conversa. Login/perfil mantêm adaptadores específicos existentes. Tokens só vão em headers; nunca em URL. SSE permanece pendente e exigirá transporte compatível com Bearer.

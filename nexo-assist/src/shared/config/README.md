@@ -1,3 +1,3 @@
 # Configuração pública
 
-Validar VITE_ASSIST_API_URL ao implementar o cliente. Variáveis VITE_ são públicas e entram no bundle: nunca incluir JWT_SECRET, chaves de IA ou URLs/credenciais dos bancos. O proxy Vite /api serve apenas ao desenvolvimento.
+environment.ts resolve VITE_ASSIST_API_URL (default /api/v1), usado pelo contrato de login. Variáveis VITE_ são públicas: nunca incluir JWT_SECRET, chaves de IA ou credenciais dos bancos. Proxy Vite /api é exclusivo de desenvolvimento.

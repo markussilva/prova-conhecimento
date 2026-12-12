@@ -1,23 +1,49 @@
 # Nexo Assist — frontend
 
-Estrutura inicial de React + TypeScript + Vite para o MVP. **Somente arquitetura:** o bootstrap monta um App vazio. Não há telas, login, roteamento funcional ou chamadas de API implementadas.
+React + TypeScript + Vite, independente do monorepo backend. Telas responsivas de login, perfil e atendimento inspiradas no protótipo, integradas à Assist API. Console do analista e integração SSE permanecem pendentes.
 
-## Preparar
+## Executar
 
-Requer Node 24 e pnpm 10.34.0. Execute nesta pasta:
-
-```sh
-pnpm install --frozen-lockfile
-pnpm dev
-```
-
-Abra http://127.0.0.1:5173. Uma página vazia é o resultado esperado nesta etapa. Ao implementar integração, copie .env.example para .env.local se precisar sobrescrever a configuração pública. O proxy de desenvolvimento /api aponta para a Assist API em http://127.0.0.1:3000; o backend deve ser iniciado separadamente na pasta irmã nexo-assist-api.
+Requer Node 24 e Yarn 1.22.22. Execute nesta pasta:
 
 ```sh
-pnpm check
-pnpm format:check
+yarn install --frozen-lockfile
+yarn dev
 ```
 
-Lint, tipos, Jest e build estão configurados. Jest permite ausência de testes explicitamente nesta fundação: saída “No tests found” não significa teste funcional aprovado. O preview do build não replica o proxy de desenvolvimento; o ambiente que hospedar a aplicação precisará encaminhar /api ou configurar CORS deliberadamente.
+Abra http://127.0.0.1:5173. Para autenticar, o backend precisa estar ativo na porta 3000; siga [o setup do backend](../nexo-assist-api/docs/setup.md). Vite encaminha /api para a Assist API. Se precisar alterar a URL pública, copie .env.example para .env.local e ajuste VITE_ASSIST_API_URL.
 
-Leia a [arquitetura](docs/architecture.md), o [plano](docs/roadmap.md) e as [verificações](docs/quality.md). O backend permanece com instalação e lockfile próprios; este frontend não faz parte do workspace pnpm do backend.
+## Testar o acesso
+
+Use markus@nexo.example, ana@nexo.example, bruno@nexo.example ou carla@nexo.example, com qualquer senha não vazia. O botão “Usar conta de exemplo” preenche o e-mail de Ana; a senha continua sendo preenchida pelo usuário. Este é o contrato demo, desativado pelo backend em produção.
+
+Após autenticar, a aplicação abre Atendimento. A navegação lateral permite consultar Meu perfil; nome, e-mail e papel vêm de GET /api/v1/auth/me. Os dados são somente leitura, e a saída retorna ao login. O token fica apenas em memória e é descartado ao sair ou recarregar; senha não é persistida. Recuperação de senha e login público de analista não foram implementados.
+
+## Verificar
+
+```sh
+yarn run check
+yarn format:check
+```
+
+Check executa lint, tipos, Jest e build. [Evidências e limites](docs/quality.md). Fontes visuais via Google Fonts, com fallback local de sistema. O preview de build não replica o proxy Vite: a hospedagem futura precisará encaminhar /api ou configurar CORS deliberadamente.
+
+Consulte [arquitetura](docs/architecture.md) e [roadmap](docs/roadmap.md). Backend e frontend mantêm instalações e lockfiles independentes.
+
+## Primeiro atendimento
+
+Na tela inicial, as sugestões preenchem o campo de mensagem sem enviar automaticamente. Clique Enviar mensagem ou use Enter; Shift+Enter insere uma nova linha. A conversa só é criada no primeiro envio. Nova conversa volta à abertura sem gravar uma conversa vazia. Conversas anteriores consulta o histórico da sua conta; a listagem e as mensagens antigas têm paginação.
+
+Mensagens e comandos usam UUID por operação. Em falha sem confirmação, Tentar enviar novamente conserva o mesmo UUID e conteúdo; não dispara uma nova mensagem. Limites e permissões continuam no servidor. Perfil e atendimento compartilham layout; navegar entre eles preserva texto e conversa durante a sessão.
+
+Atualização nesta etapa: consultas autenticadas a cada 2 segundos enquanto o atendimento está aberto. SSE ainda não foi integrado. O worker do backend deve estar ativo para produzir respostas. Com LLM_MODE=disabled, a resposta real encaminha para atendimento humano: o formulário então envia informações por human-messages, sem inferência. Nenhum modelo pago foi ativado.
+
+Cards de chamados, artigos, opções e rascunhos têm renderizadores e comandos explícitos. A abertura/confirmação conversacional completa com modelo real ainda requer aceite próprio; não confundir os testes determinísticos ou de contrato com avaliação de IA.
+
+## Console do analista — consulta
+
+No backend, gere o token demo com `pnpm --filter @nexo/assist demo:analyst-token`. Na tela de login, abra “Acesso de analista — demonstração local”, informe o token e escolha “Abrir console”. A aplicação confirma a identidade/papel em `/auth/me`; o token não fica na URL ou em armazenamento persistente. Não compartilhe tokens ou capturas do terminal que os contenham.
+
+O console abre em “Aguardando analista”. Filtre por estado e por “Todos os analistas”/“Atribuídas a mim”; selecione uma conversa para consultar resumo, histórico, decisões e blocos persistidos em modo leitura. Use “Carregar mais conversas”, “Carregar mensagens anteriores” e os botões de atualização quando necessário. Lista vazia não significa falha. Sessão expirada exige novo acesso.
+
+Assumir, responder, devolver e encerrar pertencem à task 2. A atualização do console é manual; SSE pertence à task 4. Não existe login de analista por senha nem diretório de analistas nesta etapa.

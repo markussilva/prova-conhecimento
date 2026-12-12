@@ -31,7 +31,7 @@ curl -sS http://127.0.0.1:3000/api/v1/auth/login \
   -d '{"email":"ana@nexo.example","password":"demo"}'
 ```
 
-Use o `accessToken` retornado no header `Authorization: Bearer ...`. Existem também `bruno@nexo.example` e `carla@nexo.example`; são dados fictícios. O login aceita qualquer senha não vazia somente em desenvolvimento/teste e é desabilitado em produção. Um analista não pode ser escolhido no corpo do login. Para testes manuais locais de atendimento:
+Use o `accessToken` retornado no header `Authorization: Bearer ...`. Existem também `bruno@nexo.example`, `carla@nexo.example` e `markus@nexo.example`; são dados fictícios. O login aceita qualquer senha não vazia somente em desenvolvimento/teste e é desabilitado em produção. Um analista não pode ser escolhido no corpo do login. Para testes manuais locais de atendimento:
 
 ```sh
 pnpm --filter @nexo/assist demo:analyst-token

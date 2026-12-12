@@ -1,3 +1,3 @@
 # UI compartilhada
 
-Destino de Button, Input, Badge, Avatar, Modal e estados de carregamento/erro quando forem necessários. Componentes acessíveis e independentes de ticket/conversa; cards de negócio pertencem às entidades. Nenhum componente visual foi implementado nesta etapa.
+Button, Brand e Icon são componentes visuais independentes de ticket/conversa. Novos componentes serão extraídos conforme reutilização real, com acessibilidade e estados explícitos. Cards de negócio pertencem às entidades.

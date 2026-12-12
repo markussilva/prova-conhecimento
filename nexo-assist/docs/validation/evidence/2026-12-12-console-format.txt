@@ -1,0 +1,8 @@
+yarn run v1.22.22
+warning Skipping preferred cache folder "/Users/markus/Library/Caches/Yarn" because it is not writable.
+warning Selected the next writable cache folder in the list, will be "/var/folders/tc/_n03m3d16612n6ht3sxhdln40000gn/T/.yarn-cache-501".
+$ prettier --check .
+warning Cannot find a suitable global folder. Tried these: "/usr/local, /Users/markus/.yarn"
+Checking formatting...
+All matched files use Prettier code style!
+Done in 0.48s.

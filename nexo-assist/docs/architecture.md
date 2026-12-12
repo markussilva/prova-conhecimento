@@ -2,7 +2,7 @@
 
 ## Escopo
 
-React com TypeScript estrito e Vite, em projeto independente ao lado de nexo-assist-api, mantendo um único repositório Git no diretório pai. Não foi criado monorepo de UI nem pacote packages/ui: só há um consumidor por enquanto. Não há implementação das telas do protótipo nesta etapa.
+React com TypeScript estrito e Vite, em projeto independente ao lado de nexo-assist-api, mantendo um único repositório Git no diretório pai. Não foi criado monorepo de UI nem pacote packages/ui: só há um consumidor por enquanto. Login, perfil e primeira tela de atendimento estão implementados; console de consulta também implementado; ações humanas, SSE e aceite conversacional completo com modelo real permanecem pendentes.
 
 ## Camadas e dependências
 
@@ -29,26 +29,58 @@ src/
     types/
 ```
 
-Direção permitida: app → pages → features → entities → shared. Uma camada pode usar qualquer camada inferior; nunca o inverso. Evitar dependências entre features; a página faz a composição. Os READMEs reservam responsabilidades, sem DTOs, serviços ou componentes vazios para simular implementação. Aliases @/ apontam para src/ no Vite, TypeScript e Jest.
+Direção permitida: app → pages → features → entities → shared. Uma camada pode usar qualquer camada inferior; nunca o inverso. Evitar dependências entre features; a página faz a composição. Os READMEs reservam responsabilidades das áreas ainda não implementadas; o login possui API, formulário e estado de sessão separados. Aliases @/ apontam para src/ no Vite, TypeScript e Jest.
 
 Não copiar clean architecture do servidor para cada botão. Separar apresentação, estado e acesso HTTP dentro da funcionalidade quando houver código. Regras de negócio e efeitos persistidos continuam no backend; o frontend apresenta os resultados e envia comandos explícitos.
 
-## Reutilização planejada
+## Reutilização
 
-shared/ui: botões, campos, badges, avatar, modal e feedback. entities/ticket: cards e prioridade/prazo retornados pela API. entities/conversation: mensagens e histórico. features/conversation: envio e acompanhamento; features/ticket-confirmation: confirmar/cancelar; features/human-attendance: claim, resposta, release e close. As páginas de funcionário e analista compartilham apresentação, mantendo ações condicionadas por papel e estado.
+shared/ui já possui Button, Brand e Icon. Campos, badges, avatar, modal e feedback serão extraídos quando houver reutilização real. entities/ticket: cards e prioridade/prazo retornados pela API. entities/conversation: mensagens e histórico. features/conversation: envio e acompanhamento; features/ticket-confirmation: confirmar/cancelar; features/human-attendance: claim, resposta, release e close. As páginas de funcionário e analista compartilham apresentação, mantendo ações condicionadas por papel e estado.
 
-Sem cliente de estado remoto, roteador ou biblioteca visual escolhidos antecipadamente; serão adicionados quando necessários. React StrictMode está habilitado. O App retorna null intencionalmente.
+Sem cliente de estado remoto, roteador ou biblioteca visual escolhidos antecipadamente; serão adicionados quando necessários. React StrictMode está habilitado. App compõe SessionProvider e escolhe LoginPage ou Workspace autenticado. O Workspace mantém perfil, estado de navegação e controlador da conversa; EmployeeLayout compõe navegação para Atendimento e Meu perfil.
 
-## Integração futura
+## Integração HTTP e sessão
 
 Contrato canônico: [API](../../nexo-assist-api/docs/api.md). O frontend acessará HTTP/SSE, nunca imports do backend, PostgreSQL, Redis ou Mastra. Vite faz proxy local /api para Assist; portas e servidor são locais. Proxy não cobre preview nem produção.
 
-JWT somente em header autorizado, nunca em URL ou logs. Definir ciclo de sessão antes de implementar persistência; não pressupor refresh token ou login de analista, hoje inexistentes como fluxo público. SSE entrega snapshots e termina com JWT expirado. Definir reconexão, cancelamento e deduplicação por IDs persistidos. EventSource nativo não aceita o header Bearer exigido; usar transporte compatível ao implementar.
+JWT somente em header autorizado, nunca em URL ou logs. O token de login é mantido apenas em memória pelo SessionProvider, em app/providers, com contexto/hook em entities/session. Reload ou saída o descartam; a senha nunca é persistida. Após o login, a aplicação abre Atendimento, com navegação local para Meu perfil. Ainda não há roteador ou deep links. O analista acessa com token demo validado em /auth/me. Não há refresh token, remember-me ou login público de analista por senha; expiração/reautenticação durante jornadas remotas deverá ser tratada quando essas jornadas forem implementadas. SSE entrega snapshots e termina com JWT expirado. Definir reconexão, cancelamento e deduplicação por IDs persistidos. EventSource nativo não aceita o header Bearer exigido; usar transporte compatível ao implementar.
 
 Gerar requestId por nova operação, reutilizá-lo no retry da mesma operação. HTTP 202 não significa processamento concluído. Confirmar draft recebido e ativo; 409 exige tratamento, não novo sucesso local. Não recalcular SLA no navegador nem prometer prazo fictício.
 
 ## Relação com o protótipo
 
-Referência: [nexo.pen](https://app.pen.dev/s/swhm7Xfy1krKDIc-QyqE9J8ZI2xFB0qbNvHIncCXcLg), seis quadros desktop analisados. MVP planejado: login demo, chat do funcionário e console do analista. Perfil/senha, presença, digitando, não lidas e códigos amigáveis não são funcionalidades comprovadas do backend. No backend atual, painel de tickets exige atendimento human atribuído, e release exige human; respeitar essas restrições mesmo quando o desenho sugere outra ação.
+Referência: [nexo.pen](https://app.pen.dev/s/swhm7Xfy1krKDIc-QyqE9J8ZI2xFB0qbNvHIncCXcLg), seis quadros desktop analisados. MVP planejado: login demo, chat do funcionário e console do analista. Perfil somente leitura possui contrato próprio; edição, redefinição de senha, presença, digitando, não lidas e códigos amigáveis continuam indisponíveis. No backend atual, painel de tickets exige atendimento human atribuído, e release exige human; respeitar essas restrições mesmo quando o desenho sugere outra ação.
 
-Definir responsividade, acessibilidade, loading, erro, expiração e reconexão na etapa de implementação. Nenhuma fidelidade visual, jornada real ou integração foi validada nesta fundação.
+Login possui layout responsivo, labels, foco de erro, mostrar/ocultar senha, submit desabilitado durante carregamento e timeout de 15 segundos. Ainda definir expiração e reconexão para as próximas telas. O login foi conferido visualmente em desktop e celular e integrado ao backend local; isso não comprova fidelidade pixel a pixel nem as jornadas futuras de chat/console.
+
+## Login
+
+features/authentication/api/login.ts encapsula POST /auth/login e erros de rede/401/403/servidor/resposta inválida. O formulário normaliza e-mail, usa validação nativa required/type=email e encaminha somente sessão confirmada pelo servidor. A tela de apresentação contém exemplo ilustrativo de conversa, sem números de desempenho, presença ou prazos fictícios. Não foram criados endpoints, migrations ou dependências de runtime novas.
+
+## Perfil somente leitura
+
+entities/session/api/get-profile.ts consome GET /auth/me com Bearer e cache no-store, valida a resposta e distingue 401 de falhas recuperáveis. useProfile cancela requests ao desmontar, limita espera a 10 segundos e oferece retry. Nome e papel são retornados pelo backend, sem inferência a partir do e-mail ou uso do JWT como fonte de apresentação.
+
+App coordena os dados entre EmployeeLayout (barra lateral, breadcrumb, identidade e saída) e ProfilePage (composição dos cards). Após autenticar, foco vai ao conteúdo; o layout inclui link para pular a navegação. Sem novas dependências, roteador ou persistência de sessão. Perfil não exibe tokens ou IDs internos e não permite edição. Senha está explicitamente indisponível no modo demo.
+
+## Atendimento inicial
+
+features/conversation/model/use-conversation mantém estado da conversa, texto do compositor e envio pendente. A página compõe boas-vindas, histórico, linha do tempo e compositor; entidades/conversation representam os contratos e os blocos retornados. shared/api/request centraliza Bearer, timeout de 10 segundos, erros sanitizados e no-store. Não há import de código do backend ou dependência nova.
+
+Nenhum POST ocorre por montagem/render. Conversa é criada sob ação explícita de envio, com bloqueio síncrono de duplo clique. O requestId e payload do envio permanecem em memória até confirmação; uma falha incerta permite retry da mesma operação e bloqueia troca de conversa. Falhas HTTP definitivas liberam a revisão do estado. Criação de conversa não possui idempotência no backend: falha ambígua nessa etapa exige consultar o histórico antes de repetir; não há retry automático dessa criação. Recarregar/sair descarta o estado local, mas os históricos persistidos continuam disponíveis após novo login.
+
+A consulta inicial/listagem de histórico é disparada por interação. A conversa selecionada é atualizada por GETs sequenciais a cada 2 segundos, sem sobreposição de polling, enquanto a página está ativa; ao ir ao perfil ou sair, o polling é cancelado. Isso é polling, não SSE ou streaming de tokens. Mensagens de páginas antigas são mescladas por ID sem duplicação com a janela recente.
+
+Enquanto há resposta automática pendente, o compositor aguarda e oferece encaminhamento humano. Waiting/human usam human-messages; closed bloqueia escrita. O contador vem do servidor e o limite de 30 também é aplicado no backend. Perguntas e seleções geram ações do funcionário; confirmar/cancelar usa o draft ativo, sem construir um payload novo ou interpretar texto como autorização. Textos, fontes e cards são exibidos como texto React, sem HTML do servidor.
+
+Os renderizadores de rascunho e artigos foram escritos e a validação estrutural possui testes; os fluxos completos dependentes de IA ainda não foram exercitados no navegador com modelo real. O teste local usou modo disabled para validar persistência, encaminhamento e mensagens humanas sem custo de provedor.
+
+## Console de consulta do analista — task 1
+
+A aplicação aguarda GET /auth/me antes de montar a jornada por papel; employee abre Atendimento e analyst abre Console do analista. O formulário local de token em features/authentication valida o papel no servidor antes de criar sessão; token fica mascarado e somente em memória. Funcionário não obtém papel por parâmetro do login. APIs continuam responsáveis pela autorização.
+
+features/analyst-console mantém a fila, filtros, seleção e carregamento do histórico. pages/analyst-console compõe a interface; entities/conversation fornece os mesmos contratos de leitura e timeline, com autoria do funcionário adequada à visão do analista e comandos desabilitados. Filtro inicial waiting; estados opcionais e atribuição todos/a mim são enviados ao servidor, inclusive ao paginar. Não há endpoint de diretório de analistas: a UI não inventa nomes/opções de outros analistas. Resumo vem de conversation.summary; nomes de funcionários não são inferidos de UUIDs.
+
+A fila usa páginas de 20 por cursor, sem total global fictício. Histórico carrega a janela recente e permite mensagens anteriores; mesclagem por ID evita duplicação. Trocar filtro reinicia cursor/seleção e cancela a leitura anterior; respostas tardias são descartadas. Atualização da fila e do histórico é manual nesta etapa; SSE pertence à task 4. 401 pede novo acesso; demais falhas permitem retry. Não há claim/resposta/release/close, consulta restrita de tickets, migrations ou alteração de backend nesta task.
+
+O EmployeeLayout é reutilizado com rótulos por papel. O controlador do chat do funcionário permanece montado durante a navegação para perfil, preservando conversa/texto da sessão. O console é remontado ao voltar do perfil, retomando o filtro inicial. O protótipo remoto não pôde ser consultado nesta rodada; a composição segue os componentes e estilos existentes e não comprova fidelidade ao Anexo C.

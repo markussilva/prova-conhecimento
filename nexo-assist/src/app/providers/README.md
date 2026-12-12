@@ -1,3 +1,3 @@
 # Providers
 
-Composição dos providers globais. Sessão, consultas remotas e tema serão adicionados quando houver comportamento implementado; não criar estado global antecipadamente.
+SessionProvider mantém sessão do login apenas em memória. Providers adicionais serão incluídos quando houver necessidade de comportamento compartilhado.

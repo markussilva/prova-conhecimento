@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@10.34.0",
+  "packageManager": "yarn@1.22.22",
   "engines": {
     "node": ">=24 <25"
   },
@@ -18,7 +18,7 @@
     "format:check": "prettier --check .",
     "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --passWithNoTests",
     "test:watch": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --watch --passWithNoTests",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+    "check": "yarn lint && yarn typecheck && yarn test && yarn build"
   },
   "dependencies": {
     "react": "19.3.1",
@@ -26,6 +26,7 @@
   },
   "devDependencies": {
     "@eslint/js": "9.39.0",
+    "@jest/globals": "30.0.0",
     "@types/node": "^24.0.0",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
