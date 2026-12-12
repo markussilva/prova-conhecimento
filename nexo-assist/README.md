@@ -51,3 +51,9 @@ Em espera, use “Assumir atendimento”. Somente o analista atribuído pode env
 Durante o atendimento, envie respostas pelo formulário “Resposta ao funcionário” (até 4.000 caracteres). Cada nova resposta recebe um requestId; retry mantém o mesmo ID/conteúdo. Se o envio ficar incerto, use “Verificar resultado” ou “Tentar enviar a mesma resposta”; “Parar de tentar este envio” encerra a tentativa local, sem desfazer uma mensagem já recebida pelo servidor. Para transições incertas, a tela consulta o estado atual e não repete o POST automaticamente.
 
 A troca de conversa, filtros e navegação para perfil fica bloqueada durante operação pendente ou incerta. Sair da conta/recarregar descarta o estado em memória; consulte o histórico antes de repetir qualquer operação. Depois de assumir, a conversa sai do filtro “Aguardando analista”, mas permanece aberta no detalhe. Para encontrá-la na fila, selecione “Em atendimento humano” e “Atribuídas a mim”. Novas mensagens do funcionário são consultadas por “Atualizar histórico”; SSE continua na task 4.
+
+## Perfil somente leitura — revisão e aceite
+
+Funcionário e analista acessam Meu perfil pela navegação da própria jornada. Nome, e-mail e papel são confirmados por GET /auth/me; a página informa o método de acesso correspondente. Os dados não são editáveis.
+
+Abrir o perfil, usar Atualizar perfil ou retomar foco/visibilidade nessa página dispara nova consulta autenticada. Em falha recuperável, Tentar novamente refaz a leitura; o rascunho não enviado do atendimento do funcionário permanece em memória durante essa navegação. Em 401, os dados são ocultados e a navegação fica bloqueada até Voltar ao login. A expiração é detectada nessas consultas; não há refresh token ou temporizador contínuo. Sair/recarregar descarta a sessão local.

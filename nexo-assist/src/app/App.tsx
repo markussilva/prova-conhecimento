@@ -40,31 +40,44 @@ function Workspace({
 }) {
   const [page, setPage] = useState<'attendance' | 'profile'>('attendance');
   const [navigationLocked, setNavigationLocked] = useState(false);
-  const { state, retry } = useProfile(accessToken);
-  const name = state.status === 'ready' ? state.profile.name : undefined;
+  const { state, identity, retry } = useProfile(
+    accessToken,
+    page === 'profile',
+  );
+  const expired = state.status === 'error' && state.unauthorized;
+  function navigate(next: 'attendance' | 'profile') {
+    if (navigationLocked || expired || !identity) return;
+    if (next === 'profile' && page !== 'profile') retry();
+    setPage(next);
+  }
   return (
     <EmployeeLayout
-      name={name}
-      email={email}
+      name={identity?.name}
+      email={identity?.email ?? email}
       page={page}
-      onNavigate={setPage}
+      onNavigate={navigate}
       onSignOut={onSignOut}
-      analyst={state.status === 'ready' && state.profile.role === 'analyst'}
-      navigationLocked={navigationLocked}
+      analyst={identity?.role === 'analyst'}
+      navigationLocked={navigationLocked || expired || !identity}
+      contentId={
+        page === 'profile' || !identity
+          ? 'profile-content'
+          : 'attendance-content'
+      }
     >
-      {state.status === 'ready' && state.profile.role === 'employee' ? (
+      {identity?.role === 'employee' && !expired ? (
         <EmployeeWorkspace
           accessToken={accessToken}
-          name={state.profile.name}
+          name={identity.name}
           onSignOut={onSignOut}
           page={page}
           state={state}
           retry={retry}
         />
-      ) : page === 'attendance' && state.status === 'ready' ? (
+      ) : page === 'attendance' && identity?.role === 'analyst' && !expired ? (
         <AnalystConsolePage
           token={accessToken}
-          analystId={state.profile.id}
+          analystId={identity.id}
           onSignOut={onSignOut}
           onLockChange={setNavigationLocked}
         />

@@ -804,6 +804,10 @@ button {
   line-height: 1.7;
   margin: 0;
 }
+.profile-heading .profile-refresh {
+  margin-top: 18px;
+  color: var(--blue);
+}
 .profile-card {
   border: 1px solid #e4eaee;
   border-radius: 11px;

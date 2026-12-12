@@ -24,7 +24,7 @@ Mantenha o menor escopo que resolve a tarefa, preserve alterações existentes e
 
 Os perfis em `.agents/roles/` orientam tarefas especializadas. Eles não instalam ferramentas nem iniciam agentes automaticamente. Delegação depende de autorização da sessão e de suporte da ferramenta; não alterar silenciosamente o modelo ou provedor do cliente. Um escritor por arquivo ao delegar; coordenação cuida de contratos, dependências e lockfile.
 
-Sem hooks Git, bloqueios de branch, obrigatoriedade de worktree ou publicação automática. O repositório Git fica no diretório pai; esta pasta é a raiz do workspace backend. Não criar commits, enviar mensagens externas ou publicar sem solicitação. Aprovações de escrita em sistemas externos não são concedidas pelo PRD.
+O hook pre-push compartilhado fica no diretório pai e executa check e formatação dos dois projetos; instalação e comandos estão no AGENTS.md da raiz. Sem bloqueios de branch, obrigatoriedade de worktree ou publicação automática. O repositório Git fica no diretório pai; esta pasta é a raiz do workspace backend. Não criar commits, enviar mensagens externas ou publicar sem solicitação. Aprovações de escrita em sistemas externos não são concedidas pelo PRD.
 
 ## Entrega
 

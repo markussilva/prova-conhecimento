@@ -1,0 +1,131 @@
+
+pre-push: verificando backend (lint, tipos, testes e build)...
+
+> nexo-assist@0.1.0 check /Users/markus/projetos/prova-conhecimento/nexo-assist-api
+> pnpm lint && pnpm typecheck && pnpm test && pnpm build
+
+
+> nexo-assist@0.1.0 lint /Users/markus/projetos/prova-conhecimento/nexo-assist-api
+> eslint . --max-warnings 0
+
+
+> nexo-assist@0.1.0 typecheck /Users/markus/projetos/prova-conhecimento/nexo-assist-api
+> pnpm build:packages && pnpm -r typecheck && tsc -p tsconfig.test.json
+
+
+> nexo-assist@0.1.0 build:packages /Users/markus/projetos/prova-conhecimento/nexo-assist-api
+> pnpm -r --filter './packages/**' build
+
+Scope: 3 of 6 workspace projects
+packages/shared build$ tsc -p tsconfig.json
+packages/shared build: Done
+packages/agent build$ tsc -p tsconfig.json
+packages/auth build$ tsc -p tsconfig.json
+packages/auth build: Done
+packages/agent build: Done
+Scope: 5 of 6 workspace projects
+packages/shared typecheck$ tsc -p tsconfig.json --noEmit
+packages/shared typecheck: Done
+packages/agent typecheck$ tsc -p tsconfig.json --noEmit
+packages/auth typecheck$ tsc -p tsconfig.json --noEmit
+packages/auth typecheck: Done
+packages/agent typecheck: Done
+apps/chamados typecheck$ tsc -p tsconfig.json --noEmit
+apps/assist typecheck$ tsc -p tsconfig.json --noEmit
+apps/chamados typecheck: Done
+apps/assist typecheck: Done
+
+> nexo-assist@0.1.0 test /Users/markus/projetos/prova-conhecimento/nexo-assist-api
+> node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand
+
+(node:83760) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Test Suites: 12 passed, 12 total
+Tests:       91 passed, 91 total
+Snapshots:   0 total
+Time:        0.918 s, estimated 1 s
+Ran all test suites.
+
+> nexo-assist@0.1.0 build /Users/markus/projetos/prova-conhecimento/nexo-assist-api
+> pnpm -r build
+
+Scope: 5 of 6 workspace projects
+packages/shared build$ tsc -p tsconfig.json
+packages/shared build: Done
+packages/agent build$ tsc -p tsconfig.json
+packages/auth build$ tsc -p tsconfig.json
+packages/auth build: Done
+packages/agent build: Done
+apps/assist build$ tsc -p tsconfig.json
+apps/chamados build$ tsc -p tsconfig.json
+apps/chamados build: Done
+apps/assist build: Done
+
+> nexo-assist@0.1.0 format:check /Users/markus/projetos/prova-conhecimento/nexo-assist-api
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+pre-push: verificando frontend (lint, tipos, testes e build)...
+yarn run v1.22.22
+warning Skipping preferred cache folder "/Users/markus/Library/Caches/Yarn" because it is not writable.
+warning Selected the next writable cache folder in the list, will be "/var/folders/tc/_n03m3d16612n6ht3sxhdln40000gn/T/.yarn-cache-501".
+$ yarn lint && yarn typecheck && yarn test && yarn build
+warning Cannot find a suitable global folder. Tried these: "/usr/local, /Users/markus/.yarn"
+warning Skipping preferred cache folder "/Users/markus/Library/Caches/Yarn" because it is not writable.
+warning Selected the next writable cache folder in the list, will be "/var/folders/tc/_n03m3d16612n6ht3sxhdln40000gn/T/.yarn-cache-501".
+$ eslint . --max-warnings 0
+warning Cannot find a suitable global folder. Tried these: "/usr/local, /Users/markus/.yarn"
+warning Skipping preferred cache folder "/Users/markus/Library/Caches/Yarn" because it is not writable.
+warning Selected the next writable cache folder in the list, will be "/var/folders/tc/_n03m3d16612n6ht3sxhdln40000gn/T/.yarn-cache-501".
+$ tsc --noEmit
+warning Cannot find a suitable global folder. Tried these: "/usr/local, /Users/markus/.yarn"
+warning Skipping preferred cache folder "/Users/markus/Library/Caches/Yarn" because it is not writable.
+warning Selected the next writable cache folder in the list, will be "/var/folders/tc/_n03m3d16612n6ht3sxhdln40000gn/T/.yarn-cache-501".
+$ node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --passWithNoTests
+warning Cannot find a suitable global folder. Tried these: "/usr/local, /Users/markus/.yarn"
+(node:84081) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS src/app/profile-journey.spec.tsx
+PASS src/entities/session/model/use-profile.spec.tsx
+PASS src/features/analyst-console/model/use-analyst-console.spec.tsx
+PASS src/pages/profile/ProfilePage.spec.tsx
+PASS src/features/analyst-console/ui/AttendanceActions.spec.tsx
+PASS src/features/authentication/ui/AnalystAccess.spec.tsx
+PASS src/features/conversation/model/use-conversation.spec.tsx
+PASS src/entities/session/api/get-profile.spec.ts
+PASS src/entities/conversation/api/conversations.spec.ts
+PASS src/features/authentication/api/login.spec.ts
+
+Test Suites: 10 passed, 10 total
+Tests:       70 passed, 70 total
+Snapshots:   0 total
+Time:        0.845 s, estimated 1 s
+Ran all test suites.
+warning Skipping preferred cache folder "/Users/markus/Library/Caches/Yarn" because it is not writable.
+warning Selected the next writable cache folder in the list, will be "/var/folders/tc/_n03m3d16612n6ht3sxhdln40000gn/T/.yarn-cache-501".
+$ tsc --noEmit && vite build
+warning Cannot find a suitable global folder. Tried these: "/usr/local, /Users/markus/.yarn"
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 45 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.39 kB │ gzip:  0.27 kB
+dist/assets/index-DXZ4gtxW.css   34.74 kB │ gzip:  8.06 kB
+dist/assets/index-Jayq7OcO.js   282.74 kB │ gzip: 85.29 kB
+
+✓ built in 70ms
+Done in 4.83s.
+yarn run v1.22.22
+warning Skipping preferred cache folder "/Users/markus/Library/Caches/Yarn" because it is not writable.
+warning Selected the next writable cache folder in the list, will be "/var/folders/tc/_n03m3d16612n6ht3sxhdln40000gn/T/.yarn-cache-501".
+$ prettier --check .
+warning Cannot find a suitable global folder. Tried these: "/usr/local, /Users/markus/.yarn"
+Checking formatting...
+All matched files use Prettier code style!
+Done in 0.56s.
+
+pre-push: todas as verificações locais passaram.

@@ -41,3 +41,35 @@ Endereço: http://127.0.0.1:5173. Login, perfil e atendimento inicial integrados
 ## Após a reorganização
 
 Reabra terminais, configurações da IDE e processos que ainda usem o diretório antigo. Para comandos a partir da raiz, também é possível usar pnpm --dir nexo-assist-api check ou yarn --cwd nexo-assist run check. Não há publicação automática.
+
+## Verificações antes do push
+
+Após instalar as dependências dos dois projetos, execute uma vez por clone, na raiz:
+
+```sh
+nvm use
+sh scripts/install-git-hooks.sh
+```
+
+O instalador configura somente este repositório com `core.hooksPath=.githooks` e preserva hooks existentes, recusando sobrescrevê-los. Os arquivos são versionados; a configuração local precisa ser reaplicada em um novo clone. Não há package.json, workspace ou instalação de dependências na raiz.
+
+Em cada `git push`, o hook executa, em sequência:
+
+1. Backend: `pnpm --dir nexo-assist-api check` e `format:check`.
+2. Frontend: `yarn --cwd nexo-assist run check` e `format:check`.
+
+Check inclui lint, tipos, testes unitários e build. A primeira falha interrompe o hook e o push. Dependências ausentes ou versões incompatíveis de Node/pnpm/Yarn também bloqueiam, com instrução para corrigir. O hook não instala ferramentas ou pacotes. As versões dos gerenciadores vêm dos respectivos package.json; Node 24 também está definido no .nvmrc da raiz.
+
+Para verificar sem enviar commits:
+
+```sh
+sh scripts/check-before-push.sh
+# Depois da ativação, exercita o disparo pelo Git sem fazer push:
+git hook run pre-push
+# Testa ordem, interrupção por falha e instalação em repositórios temporários:
+node --test scripts/git-hooks.test.mjs
+```
+
+Referência consultada: `.husky/pre-push` e `scripts/check-unit-tests.sh` do `sedec-movemt-api`, além do hook do `sedec-movemt-web`. A adaptação usa o mecanismo nativo do Git para coordenar os dois projetos sem adicionar Husky a um deles como proprietário da configuração compartilhada. Não foi transportada a exigência de alterar um arquivo de teste em cada conjunto de commits, nem as tags de bypass e regras do Sonar específicas da Sedec; o gate executa as suítes existentes e os checks canônicos.
+
+O gate verifica o checkout atual. Não valida isoladamente o conteúdo exato dos commits enviados nem substitui CI ou revisão arquitetural. Docker, testes de integração/aceite e avaliação com modelo real continuam explícitos, fora do hook. [Registro da implantação e dos testes](docs/validation/git-hooks-2026-12-12.md).

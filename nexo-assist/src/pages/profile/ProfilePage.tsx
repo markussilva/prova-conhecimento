@@ -12,9 +12,14 @@ export function ProfilePage({
   onSignOut: () => void;
 }) {
   const content = useRef<HTMLElement>(null);
+  const error = useRef<HTMLElement>(null);
   useEffect(() => {
     content.current?.focus();
   }, []);
+  useEffect(() => {
+    if (state.status === 'error') error.current?.focus();
+    else if (state.status === 'ready') content.current?.focus();
+  }, [state.status]);
   return (
     <main
       ref={content}
@@ -29,6 +34,15 @@ export function ProfilePage({
           Meu perfil<span>.</span>
         </h1>
         <p>Seus dados de acesso ao service desk de TI.</p>
+        {state.status === 'ready' && (
+          <button
+            type="button"
+            className="outline-button profile-refresh"
+            onClick={onRetry}
+          >
+            Atualizar perfil
+          </button>
+        )}
       </div>
       {state.status === 'loading' && (
         <div className="profile-loading" role="status">
@@ -37,11 +51,20 @@ export function ProfilePage({
         </div>
       )}
       {state.status === 'error' && (
-        <section className="profile-error" role="alert">
+        <section
+          className="profile-error"
+          role="alert"
+          tabIndex={-1}
+          ref={error}
+        >
           <span className="error-symbol">
             <Icon name="shield" />
           </span>
-          <h2>Não conseguimos carregar seu perfil</h2>
+          <h2>
+            {state.unauthorized
+              ? 'Sua sessão expirou'
+              : 'Não conseguimos carregar seu perfil'}
+          </h2>
           <p>{state.message}</p>
           <Button onClick={state.unauthorized ? onSignOut : onRetry}>
             {state.unauthorized ? 'Voltar ao login' : 'Tentar novamente'}
@@ -109,25 +132,29 @@ export function ProfilePage({
             </div>
             <div className="security-content">
               <div>
-                <span className="security-label">Senha</span>
-                <p>Acesso de demonstração</p>
+                <span className="security-label">Método de acesso</span>
+                <p>
+                  {state.profile.role === 'analyst'
+                    ? 'Token de analista'
+                    : 'Login de demonstração'}
+                </p>
               </div>
-              <button
-                className="outline-button"
-                disabled
-                type="button"
-                aria-describedby="password-note"
-              >
-                <Icon name="lock" width="15" height="15" />
-                Redefinir senha
-              </button>
+              {state.profile.role === 'employee' && (
+                <button
+                  className="outline-button"
+                  disabled
+                  type="button"
+                  aria-describedby="password-note"
+                >
+                  <Icon name="lock" width="15" height="15" />
+                  Redefinir senha
+                </button>
+              )}
             </div>
             <p className="security-note" id="password-note">
               {state.profile.role === 'analyst'
-                ? 'Neste ambiente, entre com um token de analista válido. '
-                : 'Neste ambiente, use uma senha não vazia para entrar. '}
-              A redefinição de senha não está disponível para contas de
-              demonstração.
+                ? 'Use um token de analista válido para entrar. A sessão fica somente em memória; ao sair ou recarregar, entre novamente.'
+                : 'Neste ambiente, use uma senha não vazia para entrar. A redefinição de senha não está disponível para contas de demonstração.'}
             </p>
           </section>
           <div className="profile-bottom-note">

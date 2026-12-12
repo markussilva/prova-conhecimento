@@ -52,13 +52,13 @@ export async function getProfile(
     typeof data !== 'object' ||
     !('id' in data) ||
     typeof data.id !== 'string' ||
-    !data.id ||
+    !data.id.trim() ||
     !('name' in data) ||
     typeof data.name !== 'string' ||
     !data.name.trim() ||
     !('email' in data) ||
     typeof data.email !== 'string' ||
-    !data.email ||
+    !data.email.trim() ||
     !('role' in data) ||
     (data.role !== 'employee' && data.role !== 'analyst')
   )

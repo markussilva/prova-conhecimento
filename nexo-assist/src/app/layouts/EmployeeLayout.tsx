@@ -10,6 +10,7 @@ export function EmployeeLayout({
   onNavigate,
   analyst = false,
   navigationLocked = false,
+  contentId = page === 'profile' ? 'profile-content' : 'attendance-content',
 }: {
   children: ReactNode;
   name?: string;
@@ -19,6 +20,7 @@ export function EmployeeLayout({
   onNavigate: (page: 'attendance' | 'profile') => void;
   analyst?: boolean;
   navigationLocked?: boolean;
+  contentId?: 'profile-content' | 'attendance-content';
 }) {
   const initials = name
     ? name
@@ -30,10 +32,7 @@ export function EmployeeLayout({
     : email[0]?.toUpperCase();
   return (
     <div className="employee-layout">
-      <a
-        href={page === 'profile' ? '#profile-content' : '#attendance-content'}
-        className="skip-link"
-      >
+      <a href={`#${contentId}`} className="skip-link">
         Ir para o conteúdo
       </a>
       <aside className="employee-sidebar">

@@ -77,4 +77,41 @@ describe('consulta autenticada do perfil', () => {
       'Verifique sua conexão',
     );
   });
+  it('aceita analista e projeta somente os campos públicos do perfil', async () => {
+    const analyst = {
+      ...profile,
+      role: 'analyst',
+      email: 'suporte@nexo.example',
+    };
+    transport.mockResolvedValue(
+      response(200, {
+        ...analyst,
+        accessToken: 'never-render',
+        password: 'never-render',
+        internal: 'private',
+      }),
+    );
+    await expect(getProfile('test-token', signal)).resolves.toEqual(analyst);
+  });
+  it.each([{ id: '  ' }, { email: '  ' }])(
+    'recusa identidade vazia após trim: %j',
+    async (invalid) => {
+      transport.mockResolvedValue(response(200, { ...profile, ...invalid }));
+      await expect(getProfile('test-token', signal)).rejects.toThrow(
+        'confirmar os dados',
+      );
+    },
+  );
+  it('recusa JSON inválido sem apresentar o corpo retornado', async () => {
+    transport.mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => {
+        throw new SyntaxError('private raw response');
+      },
+    } as unknown as Response);
+    await expect(getProfile('test-token', signal)).rejects.toThrow(
+      'confirmar os dados',
+    );
+  });
 });

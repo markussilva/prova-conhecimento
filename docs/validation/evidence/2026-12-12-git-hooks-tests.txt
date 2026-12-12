@@ -1,0 +1,19 @@
+✔ executa os quatro gates na ordem, com pastas e gerenciadores independentes (230.98175ms)
+✔ falha em pnpm:check interrompe o gate sem autorizar push (197.901375ms)
+✔ falha em pnpm:format:check interrompe o gate sem autorizar push (202.93925ms)
+✔ falha em yarn:check interrompe o gate sem autorizar push (211.708792ms)
+✔ falha em yarn:format:check interrompe o gate sem autorizar push (219.948167ms)
+✔ dependências ausentes falham em vez de pular a suíte (208.926084ms)
+✔ Node incompatível bloqueia antes de executar os projetos (73.90525ms)
+✔ instalação é local e idempotente; Git dispara o hook a partir do frontend (347.108166ms)
+✔ falha da suíte é propagada pelo próprio Git, sem push remoto (335.529416ms)
+✔ instalador preserva core.hooksPath já configurado (53.830208ms)
+✔ instalador preserva hooks executáveis no diretório padrão (66.354167ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2191.9785
