@@ -45,3 +45,21 @@ Nenhum limiar foi reduzido ou teste ignorado; não foi usado forceExit. Não hou
 ## Reorganização em 21/11/2026
 
 Backend movido para `nexo-assist-api` e fundação React criada em `../nexo-assist`, sem mudança de regras/contratos/migrations. A rodada após a mudança está em [reorganização](validation/restructure-2026-11-21.md), com check, integração/aceite e limites da estrutura frontend. Os comandos deste documento devem ser executados na raiz do backend.
+
+## Conta demo Markus — 21/11/2026
+
+Adicionada a identidade employee `markus@nexo.example`, com UUID próprio e estável, à lista de fixtures de autenticação. Sem migration, seed ou alteração de papéis/permissões. Login local real retornou HTTP 201 e consulta de conversas com o token emitido retornou HTTP 200; token não foi registrado. `pnpm check` passou com 86 testes unitários, lint, tipos e build. A conta usa o contrato de senha não vazia do login demo, sem cadastro persistido de senha. Esta rodada não repetiu integração completa ou avaliação de IA.
+
+## Perfil próprio — 21/11/2026
+
+Novo GET /api/v1/auth/me com JwtAuthGuard e ConsultarPerfilUseCase. Nomes adicionados às fixtures; login mantém claims mínimos. Sem migration ou persistência de senha. `pnpm check` passou com 91 testes unitários, lint, tipos e build. Cinco testes novos validam perfil próprio, analista e rejeição de subject/papel/e-mail inconsistentes.
+
+Integração real passou com 24 testes, incluindo ausência de JWT e tentativa de trocar usuário via query, que continua retornando apenas o dono autenticado. Login de Markus e apresentação dos dados também foram exercitados no navegador. Aceite de falhas, avaliação de IA e cobertura não foram repetidos nesta rodada. [Check](validation/evidence/2026-11-21-profile-check.txt), [integração](validation/evidence/2026-11-21-profile-integration.txt) e [formatação](validation/evidence/2026-11-21-profile-format.txt).
+
+## Revalidação local — 22/11/2026
+
+pnpm check aprovado: lint, tipos, 91 testes unitários e build. Integração real aprovada com 24 testes; aceite aprovado com 3 testes, sem LLM pago. A primeira tentativa de integração foi bloqueada pelo sandbox (EPERM); a execução autorizada usou a stack isolada de PostgreSQL/Redis.
+
+O aceite inicialmente falhou porque o inspector usava o Redis padrão 6379 enquanto o cenário parava o Redis de teste 56379. Corrigida somente a configuração do teste para REDIS_HOST=127.0.0.1 e REDIS_PORT=56379; nova execução passou. O Jest ainda emitiu aviso de operações assíncronas após a suíte de aceite, mas o processo encerrou com código 0, sem forceExit. A causa desse aviso permanece pendente.
+
+[Evidência de integração](validation/evidence/2026-11-22-integration.txt) e [aceite após correção](validation/evidence/2026-11-22-acceptance.txt). Não houve teste de navegador, auditoria de acessibilidade ou avaliação com modelo real nesta rodada. Containers isolados de teste mantidos; volumes de desenvolvimento preservados.

@@ -9,6 +9,7 @@ export function EmployeeLayout({
   page,
   onNavigate,
   analyst = false,
+  navigationLocked = false,
 }: {
   children: ReactNode;
   name?: string;
@@ -17,6 +18,7 @@ export function EmployeeLayout({
   page: 'attendance' | 'profile';
   onNavigate: (page: 'attendance' | 'profile') => void;
   analyst?: boolean;
+  navigationLocked?: boolean;
 }) {
   const initials = name
     ? name
@@ -44,6 +46,7 @@ export function EmployeeLayout({
               className={`sidebar-link ${page === 'attendance' ? 'sidebar-link--active' : ''}`}
               aria-current={page === 'attendance' ? 'page' : undefined}
               onClick={() => onNavigate('attendance')}
+              disabled={navigationLocked}
             >
               <Icon name="message" />
               {analyst ? 'Console do analista' : 'Atendimento'}
@@ -53,6 +56,7 @@ export function EmployeeLayout({
               className={`sidebar-link ${page === 'profile' ? 'sidebar-link--active' : ''}`}
               aria-current={page === 'profile' ? 'page' : undefined}
               onClick={() => onNavigate('profile')}
+              disabled={navigationLocked}
             >
               <Icon name="user" />
               Meu perfil

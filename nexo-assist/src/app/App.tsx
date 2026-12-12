@@ -39,6 +39,7 @@ function Workspace({
   onSignOut: () => void;
 }) {
   const [page, setPage] = useState<'attendance' | 'profile'>('attendance');
+  const [navigationLocked, setNavigationLocked] = useState(false);
   const { state, retry } = useProfile(accessToken);
   const name = state.status === 'ready' ? state.profile.name : undefined;
   return (
@@ -49,6 +50,7 @@ function Workspace({
       onNavigate={setPage}
       onSignOut={onSignOut}
       analyst={state.status === 'ready' && state.profile.role === 'analyst'}
+      navigationLocked={navigationLocked}
     >
       {state.status === 'ready' && state.profile.role === 'employee' ? (
         <EmployeeWorkspace
@@ -64,6 +66,7 @@ function Workspace({
           token={accessToken}
           analystId={state.profile.id}
           onSignOut={onSignOut}
+          onLockChange={setNavigationLocked}
         />
       ) : (
         <ProfilePage state={state} onRetry={retry} onSignOut={onSignOut} />

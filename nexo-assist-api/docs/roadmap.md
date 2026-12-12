@@ -49,7 +49,7 @@ Aceite executado: somente analista atribuído responde/consulta painel; funcion�
 
 ## Fase 4 — interface do Anexo C
 
-Estrutura React/TypeScript/Vite criada em `../nexo-assist` em 21/11/2026, com lint/Jest e camadas definidas. Fundação evoluída com login, perfil e atendimento inicial HTTP/polling. Console, SSE no cliente e aceite dos fluxos com modelo real permanecem pendentes; evidências do frontend estão em `../nexo-assist/docs/quality.md` (caminho a partir da raiz backend).
+Estrutura React/TypeScript/Vite criada em `../nexo-assist` em 21/11/2026, com lint/Jest e camadas definidas. Fundação evoluída com login, perfil e atendimento inicial HTTP/polling. Console de consulta e ações humanas implementados. SSE no cliente e aceite dos fluxos com modelo real permanecem pendentes; evidências do frontend estão em `../nexo-assist/docs/quality.md` (caminho a partir da raiz backend).
 
 Login, chat, cards/draft/confirmação, ações acima da resposta, detalhe legível de decisões, console de conversas e atendimento. Conferir protótipo Pencil referenciado no PDF antes de desenhar; não inferir layout pela extração textual. Responsividade, foco, estados de loading/erro e reconexão SSE fazem parte do aceite.
 

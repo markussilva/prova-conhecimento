@@ -1,0 +1,28 @@
+[
+  {
+    "scenario": "devolucao",
+    "state": "agent",
+    "employeeCanRead": true,
+    "otherEmployeeDenied": true,
+    "employeeClaimDenied": true,
+    "analystMessages": 1
+  },
+  {
+    "scenario": "encerramento",
+    "state": "closed",
+    "employeeCanRead": true,
+    "otherEmployeeDenied": true,
+    "employeeClaimDenied": true,
+    "analystMessages": 0,
+    "closedMessageRejected": true
+  },
+  {
+    "scenario": "human-exchange-final",
+    "finalState": "closed",
+    "analystMessages": 2,
+    "employeeMessages": 2,
+    "assistantMessages": 0,
+    "uniqueRequestIds": true,
+    "unassignedAfterClose": true
+  }
+]

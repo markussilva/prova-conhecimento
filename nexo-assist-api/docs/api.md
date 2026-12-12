@@ -128,3 +128,9 @@ Limites 1..100; listas usam default 50. Cursor desconhecido ou fora do escopo re
 ## Operação da fila
 
 `GET /operations/queues` e `POST /operations/messages/:id/retry` exigem papel analyst. Retry recebe `{requestId}` e retorna 202 requested após commit do pedido; não depende de Redis para aceitar. Mensagem respondida, cancelada ou conversa fora de agent dá 409. Solicitação repetida com a mesma chave é idempotente. Consulte [operação](operations.md) para limites e recuperação.
+
+## Perfil do usuário atual
+
+GET /api/v1/auth/me na Assist API exige Bearer JWT. Retorna somente `{id,name,email,role}` da identidade autenticada, com Cache-Control: no-store. Os nomes vêm das fixtures demo; tokens continuam contendo somente os claims necessários de identidade, sem perfil adicional. Sem token válido ou para identidade que não corresponda às fixtures, retorna 401.
+
+Não recebe usuário alvo por body, path ou query. Não existe edição de perfil ou redefinição de senha. GET /auth/me?id=<outro-id> continua consultando somente o sub autenticado, sem ampliar acesso. Não há migration: os dados continuam nas identidades demo.

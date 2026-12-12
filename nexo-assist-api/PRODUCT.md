@@ -16,8 +16,8 @@ Duas APIs executáveis, processamento assíncrono, políticas determinísticas, 
 
 ## Limites desta etapa
 
-Console visual do analista, SSE no frontend, avaliação da extração pelo modelo real, ranking semântico, hardening de falhas abruptas e avaliação real de custo/qualidade permanecem no roadmap. Transferência/atualização humana de tickets, simulação do legado, recuperação da fila e paginação foram implementadas. Não provisionar provedores, chaves, modelos pagos ou serviços externos automaticamente.
+SSE no frontend, avaliação da extração pelo modelo real, ranking semântico, hardening de falhas abruptas e avaliação real de custo/qualidade permanecem no roadmap. Transferência/atualização humana de tickets, simulação do legado, recuperação da fila e paginação foram implementadas. Não provisionar provedores, chaves, modelos pagos ou serviços externos automaticamente.
 
 ## Stack decidida
 
-NestJS + TypeScript estrito; Node 24 + pnpm workspaces; TypeORM/PostgreSQL; BullMQ/Redis; Mastra; Zod para contratos e ambiente. Frontend possui fundação React + TypeScript + Vite na pasta irmã `nexo-assist`; login demo e perfil somente leitura foram implementados seguindo a direção visual do Anexo C. A primeira tela de atendimento também está integrada por HTTP/polling; console e SSE permanecem planejados. TypeORM é uma adaptação deliberada do padrão genérico Drizzle do toolkit, para preservar a experiência do usuário com MoveMT.
+NestJS + TypeScript estrito; Node 24 + pnpm workspaces; TypeORM/PostgreSQL; BullMQ/Redis; Mastra; Zod para contratos e ambiente. Frontend possui fundação React + TypeScript + Vite na pasta irmã `nexo-assist`; login demo e perfil somente leitura foram implementados seguindo a direção visual do Anexo C. A primeira tela de atendimento também está integrada por HTTP/polling; console do analista com fila, filtros e ações humanas também implementado; SSE permanece planejado. TypeORM é uma adaptação deliberada do padrão genérico Drizzle do toolkit, para preservar a experiência do usuário com MoveMT.

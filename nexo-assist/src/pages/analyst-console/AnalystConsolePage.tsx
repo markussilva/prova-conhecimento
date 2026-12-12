@@ -1,5 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { useAnalystConsole } from '@/features/analyst-console';
+import {
+  useAnalystConsole,
+  AttendanceActions,
+} from '@/features/analyst-console';
 import type { ConversationState } from '@/entities/conversation';
 import { MessageTimeline } from '@/entities/conversation/ui/MessageTimeline';
 
@@ -14,10 +17,12 @@ export function AnalystConsolePage({
   token,
   analystId,
   onSignOut,
+  onLockChange,
 }: {
   token: string;
   analystId: string;
   onSignOut: () => void;
+  onLockChange?: (locked: boolean) => void;
 }) {
   const console = useAnalystConsole(token, analystId);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -29,7 +34,13 @@ export function AnalystConsolePage({
     if (console.selected) detailHeading.current?.focus();
   }, [console.selected]);
   const expired =
-    console.listError?.unauthorized || console.detailError?.unauthorized;
+    console.listError?.unauthorized ||
+    console.detailError?.unauthorized ||
+    console.actionError?.unauthorized;
+  useEffect(() => {
+    onLockChange?.(console.locked);
+  }, [onLockChange, console.locked]);
+  useEffect(() => () => onLockChange?.(false), [onLockChange]);
   return (
     <main
       id="attendance-content"
@@ -47,7 +58,7 @@ export function AnalystConsolePage({
         <button
           type="button"
           className="small-primary"
-          disabled={console.listLoading || !!expired}
+          disabled={console.listLoading || console.locked || !!expired}
           onClick={console.refresh}
         >
           Atualizar fila
@@ -67,6 +78,7 @@ export function AnalystConsolePage({
               Estado
               <select
                 value={console.filters.state}
+                disabled={console.locked}
                 onChange={(event) =>
                   console.changeFilters({
                     ...console.filters,
@@ -86,6 +98,7 @@ export function AnalystConsolePage({
               Analista
               <select
                 value={console.filters.assignment}
+                disabled={console.locked}
                 onChange={(event) =>
                   console.changeFilters({
                     ...console.filters,
@@ -116,7 +129,7 @@ export function AnalystConsolePage({
                   <p>{console.listError.message}</p>
                   <button
                     type="button"
-                    disabled={console.listLoading}
+                    disabled={console.listLoading || console.locked}
                     onClick={console.retryList}
                   >
                     Tentar carregar a fila novamente
@@ -135,6 +148,7 @@ export function AnalystConsolePage({
                       type="button"
                       className={`console-conversation ${console.selected === item.id ? 'console-conversation--selected' : ''}`}
                       aria-pressed={console.selected === item.id}
+                      disabled={console.locked}
                       onClick={() => console.select(item.id)}
                     >
                       <span
@@ -164,7 +178,7 @@ export function AnalystConsolePage({
                 <button
                   type="button"
                   className="text-action"
-                  disabled={console.listLoading}
+                  disabled={console.listLoading || console.locked}
                   onClick={console.loadMore}
                 >
                   Carregar mais conversas
@@ -193,7 +207,7 @@ export function AnalystConsolePage({
                   <p>{console.detailError.message}</p>
                   <button
                     type="button"
-                    disabled={console.detailLoading}
+                    disabled={console.detailLoading || console.locked}
                     onClick={console.retryDetail}
                   >
                     Tentar carregar o histórico novamente
@@ -212,21 +226,21 @@ export function AnalystConsolePage({
                       {console.snapshot.conversation.summary ||
                         'Resumo ainda não disponível.'}
                     </p>
-                    <p>Histórico disponível para consulta.</p>
                     <button
                       type="button"
                       className="text-action"
-                      disabled={console.detailLoading}
+                      disabled={console.detailLoading || console.locked}
                       onClick={console.refreshDetail}
                     >
                       Atualizar histórico
                     </button>
                   </div>
+                  <AttendanceActions key={console.selected} console={console} />
                   {console.snapshot.messagesPage?.nextBefore && (
                     <button
                       type="button"
                       className="text-action"
-                      disabled={console.detailLoading}
+                      disabled={console.detailLoading || console.locked}
                       onClick={console.loadOlder}
                     >
                       Carregar mensagens anteriores

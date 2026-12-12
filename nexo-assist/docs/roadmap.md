@@ -10,7 +10,7 @@
 - [x] Escrever renderizadores de cards, artigos, opções e drafts com comandos de confirmação/cancelamento.
 - [ ] Validar jornadas completas dos cards/drafts no navegador com interpretação controlada e, separadamente, modelo real.
 - [x] Task 1 — console do analista: fila, filtros por estado/atribuição, resumo, histórico e paginação, com acesso por token demo validado no servidor.
-- [ ] Task 2 — atendimento do analista: assumir, responder, devolver e encerrar.
+- [x] Task 2 — atendimento do analista: assumir, responder, devolver e encerrar; confirmação explícita, conflitos e retry idempotente de resposta.
 - [ ] Task 3 — revisar o perfil existente para os dois papéis e validar a jornada de acesso/expiração.
 - [x] Integrar HTTP autenticado, atualização por polling e retry com requestId preservado.
 - [ ] Task 4 — integrar SSE autenticado, expiração e reconexão do stream; concluir validação visual, acessibilidade e jornadas.

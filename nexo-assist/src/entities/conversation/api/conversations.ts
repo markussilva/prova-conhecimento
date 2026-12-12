@@ -6,6 +6,7 @@ import type {
   PendingWrite,
   Message,
   ConversationState,
+  AnalystTransition,
 } from '../model/types';
 function record(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
@@ -223,4 +224,49 @@ export async function handoffConversation(
       { method: 'POST', body: { action: 'handoff' }, signal },
     ),
   );
+}
+
+export async function transitionAttendance(
+  token: string,
+  id: string,
+  action: AnalystTransition,
+  signal?: AbortSignal,
+) {
+  const result = parseConversation(
+    await requestJson(
+      `/conversations/${encodeURIComponent(id)}/transitions`,
+      token,
+      { method: 'POST', body: { action }, signal },
+    ),
+  );
+  const expected = { claim: 'human', release: 'agent', close: 'closed' }[
+    action
+  ];
+  if (result.id !== id || result.state !== expected)
+    throw new ApiError(
+      'Não foi possível confirmar a mudança do atendimento. Consulte o estado atual.',
+    );
+  return result;
+}
+
+export async function sendAnalystReply(
+  token: string,
+  id: string,
+  body: { requestId: string; content: string },
+  signal?: AbortSignal,
+): Promise<Message> {
+  const result = await requestJson(
+    `/conversations/${encodeURIComponent(id)}/human-messages`,
+    token,
+    { method: 'POST', body, signal },
+  );
+  if (
+    !record(result) ||
+    !message(result) ||
+    result.role !== 'analyst' ||
+    result.request_id !== body.requestId ||
+    result.content !== body.content
+  )
+    throw new ApiError('Não foi possível confirmar o envio da resposta.');
+  return result as unknown as Message;
 }

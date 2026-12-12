@@ -1,6 +1,7 @@
 export type {
   Conversation,
   ConversationState,
+  AnalystTransition,
   ConversationSnapshot,
   ConversationCommand,
   Message,
@@ -16,4 +17,6 @@ export {
   makeWrite,
   deliverWrite,
   handoffConversation,
+  transitionAttendance,
+  sendAnalystReply,
 } from './api/conversations';

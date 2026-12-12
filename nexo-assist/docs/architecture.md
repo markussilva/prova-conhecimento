@@ -2,7 +2,7 @@
 
 ## Escopo
 
-React com TypeScript estrito e Vite, em projeto independente ao lado de nexo-assist-api, mantendo um único repositório Git no diretório pai. Não foi criado monorepo de UI nem pacote packages/ui: só há um consumidor por enquanto. Login, perfil e primeira tela de atendimento estão implementados; console de consulta também implementado; ações humanas, SSE e aceite conversacional completo com modelo real permanecem pendentes.
+React com TypeScript estrito e Vite, em projeto independente ao lado de nexo-assist-api, mantendo um único repositório Git no diretório pai. Não foi criado monorepo de UI nem pacote packages/ui: só há um consumidor por enquanto. Login, perfil e primeira tela de atendimento estão implementados; console com consulta e ações humanas também implementado; SSE e aceite conversacional completo com modelo real permanecem pendentes.
 
 ## Camadas e dependências
 
@@ -81,6 +81,18 @@ A aplicação aguarda GET /auth/me antes de montar a jornada por papel; employee
 
 features/analyst-console mantém a fila, filtros, seleção e carregamento do histórico. pages/analyst-console compõe a interface; entities/conversation fornece os mesmos contratos de leitura e timeline, com autoria do funcionário adequada à visão do analista e comandos desabilitados. Filtro inicial waiting; estados opcionais e atribuição todos/a mim são enviados ao servidor, inclusive ao paginar. Não há endpoint de diretório de analistas: a UI não inventa nomes/opções de outros analistas. Resumo vem de conversation.summary; nomes de funcionários não são inferidos de UUIDs.
 
-A fila usa páginas de 20 por cursor, sem total global fictício. Histórico carrega a janela recente e permite mensagens anteriores; mesclagem por ID evita duplicação. Trocar filtro reinicia cursor/seleção e cancela a leitura anterior; respostas tardias são descartadas. Atualização da fila e do histórico é manual nesta etapa; SSE pertence à task 4. 401 pede novo acesso; demais falhas permitem retry. Não há claim/resposta/release/close, consulta restrita de tickets, migrations ou alteração de backend nesta task.
+A fila usa páginas de 20 por cursor, sem total global fictício. Histórico carrega a janela recente e permite mensagens anteriores; mesclagem por ID evita duplicação. Trocar filtro reinicia cursor/seleção e cancela a leitura anterior; respostas tardias são descartadas. Atualização da fila e do histórico é manual nesta etapa; SSE pertence à task 4. 401 pede novo acesso; demais falhas permitem retry. A task 1 não incluiu ações de atendimento, consulta restrita de tickets ou alterações de backend; as ações foram adicionadas pela task 2 abaixo.
 
 O EmployeeLayout é reutilizado com rótulos por papel. O controlador do chat do funcionário permanece montado durante a navegação para perfil, preservando conversa/texto da sessão. O console é remontado ao voltar do perfil, retomando o filtro inicial. O protótipo remoto não pôde ser consultado nesta rodada; a composição segue os componentes e estilos existentes e não comprova fidelidade ao Anexo C.
+
+## Atendimento humano no console — task 2
+
+A mesma feature analyst-console coordena leitura e escrita para evitar estados independentes conflitantes. AttendanceActions fornece confirmação inline e compositor; entities/conversation encapsula transitions e human-messages, sem imports do backend. Waiting permite claim/close; human permite resposta/release/close somente se analyst_id corresponder ao perfil autenticado. Agent e closed ficam para consulta. Autorização efetiva e concorrência continuam no servidor.
+
+Uma trava síncrona impede cliques simultâneos. Antes da mutação, leituras anteriores são canceladas; navegação/filtros/seleção ficam bloqueados até confirmação ou resolução da incerteza. O layout recebe o bloqueio da página. Há aviso beforeunload enquanto a operação está pendente; logout e reload ainda descartam memória. Foco vai ao compositor após assumir/enviar e ao feedback após devolver/encerrar. Confirmações inline recebem foco e explicam efeitos sem resolver tickets implicitamente.
+
+Resposta humana usa UUID por operação e snapshot do conteúdo. HTTP 201 validado confirma envio; a mensagem é incorporada por ID antes do GET de atualização. Falha apenas no GET posterior mantém sucesso já confirmado e bloqueia novas ações até atualização válida. Erros definitivos 403/409 recarregam estado/atribuição, sem mostrar sucesso; 401 pede novo acesso. Falha de rede/5xx/resposta inválida conserva a operação em memória. Retry consulta primeiro o histórico recente pelo request_id e, se necessário e ainda atribuído ao analista, reenvia o mesmo payload. Histórico fora da janela recente pode exigir paginação/manual; nunca se presume ausência definitiva por não encontrar uma mensagem na janela.
+
+Transições existentes não possuem requestId/versionamento esperado no contrato: não há replay automático em resultado incerto. “Verificar resultado” consulta o estado atual e libera revisão explícita, sem afirmar qual request produziu o estado observado. “Parar de tentar este envio” só abandona um retry de mensagem local; não cancela escrita remota. Mudanças de estado atualizam/removem a conversa da fila conforme os filtros, preservando o detalhe selecionado. Atualização após ações e consulta manual do histórico permanecem HTTP; SSE e reconexão automática continuam na task 4.
+
+Não foram adicionadas operações de tickets, mudanças de contrato, migrations, dependências ou lockfiles nesta task. A devolução permite futuras mensagens do assistente; não envia mensagem de inferência automaticamente.

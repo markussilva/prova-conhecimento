@@ -43,3 +43,7 @@ Executar `pnpm migration:run` antes de reiniciar os processos ao atualizar esta 
 Executar `pnpm migration:run`: migrations TicketActions e QueueRecovery, já aplicadas localmente nesta sessão. `LEGACY_SIMULATION` e `LEGACY_DELAY_MS` são opcionais e desligados por padrão. Integração usa volumes próprios descartáveis para permitir restart; `pnpm infra:test:down` remove esses volumes, sem tocar nos volumes de desenvolvimento.
 
 Primeira configuração de modelo e custos: [guia de IA](llm-onboarding.md). `pnpm eval:llm` é preflight sem rede paga; `pnpm eval:llm:live` é opt-in e exige chave/orçamento. Não executar live por simples instalação.
+
+## Conta local de Markus
+
+Usuário demo `markus@nexo.example` (Markus Silva), papel `employee`, ID estável `00000000-0000-4000-8000-000000000004`. Pode entrar pelo frontend com qualquer senha não vazia, por exemplo `demo`. A identidade é uma fixture em `packages/auth/src/index.ts`, não um cadastro de senha em banco. Não requer migration ou seed e não recebe os tickets das outras contas. Login demo continua bloqueado em produção.

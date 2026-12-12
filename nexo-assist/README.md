@@ -40,10 +40,14 @@ Atualização nesta etapa: consultas autenticadas a cada 2 segundos enquanto o a
 
 Cards de chamados, artigos, opções e rascunhos têm renderizadores e comandos explícitos. A abertura/confirmação conversacional completa com modelo real ainda requer aceite próprio; não confundir os testes determinísticos ou de contrato com avaliação de IA.
 
-## Console do analista — consulta
+## Console do analista
 
 No backend, gere o token demo com `pnpm --filter @nexo/assist demo:analyst-token`. Na tela de login, abra “Acesso de analista — demonstração local”, informe o token e escolha “Abrir console”. A aplicação confirma a identidade/papel em `/auth/me`; o token não fica na URL ou em armazenamento persistente. Não compartilhe tokens ou capturas do terminal que os contenham.
 
 O console abre em “Aguardando analista”. Filtre por estado e por “Todos os analistas”/“Atribuídas a mim”; selecione uma conversa para consultar resumo, histórico, decisões e blocos persistidos em modo leitura. Use “Carregar mais conversas”, “Carregar mensagens anteriores” e os botões de atualização quando necessário. Lista vazia não significa falha. Sessão expirada exige novo acesso.
 
-Assumir, responder, devolver e encerrar pertencem à task 2. A atualização do console é manual; SSE pertence à task 4. Não existe login de analista por senha nem diretório de analistas nesta etapa.
+Em espera, use “Assumir atendimento”. Somente o analista atribuído pode enviar respostas, devolver ao assistente ou encerrar uma conversa em atendimento humano. Também é possível encerrar uma conversa em espera. Devolver e encerrar exigem confirmação na tela; encerrar conversa não resolve tickets. A atualização do console é manual; SSE pertence à task 4. Não existe login de analista por senha nem diretório de analistas nesta etapa.
+
+Durante o atendimento, envie respostas pelo formulário “Resposta ao funcionário” (até 4.000 caracteres). Cada nova resposta recebe um requestId; retry mantém o mesmo ID/conteúdo. Se o envio ficar incerto, use “Verificar resultado” ou “Tentar enviar a mesma resposta”; “Parar de tentar este envio” encerra a tentativa local, sem desfazer uma mensagem já recebida pelo servidor. Para transições incertas, a tela consulta o estado atual e não repete o POST automaticamente.
+
+A troca de conversa, filtros e navegação para perfil fica bloqueada durante operação pendente ou incerta. Sair da conta/recarregar descarta o estado em memória; consulte o histórico antes de repetir qualquer operação. Depois de assumir, a conversa sai do filtro “Aguardando analista”, mas permanece aberta no detalhe. Para encontrá-la na fila, selecione “Em atendimento humano” e “Atribuídas a mim”. Novas mensagens do funcionário são consultadas por “Atualizar histórico”; SSE continua na task 4.

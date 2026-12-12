@@ -1,4 +1,5 @@
 export type ConversationState = 'agent' | 'waiting' | 'human' | 'closed';
+export type AnalystTransition = 'claim' | 'release' | 'close';
 export interface Conversation {
   id: string;
   state: ConversationState;
@@ -46,6 +47,7 @@ export type ResponsePart =
     };
 export interface Message {
   id: string;
+  sender_id?: string | null;
   role: 'user' | 'assistant' | 'analyst';
   content: string;
   request_id: string | null;
